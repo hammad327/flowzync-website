@@ -5,6 +5,7 @@ import Image from 'next/image';
 import HomeHero from '@/components/HomeHero';
 import HomeEnquiry from '@/components/HomeEnquiry';
 import { Icon } from '@/components/Icons';
+import { LogoMark } from '@/components/Logo';
 import { services } from '@/lib/services';
 import { projects } from '@/lib/projects';
 import { getAllPosts } from '@/lib/posts';
@@ -25,14 +26,18 @@ import './home.css';
 //    1. Hero: the owner's three-slide hero, redesigned (HomeHero)
 //       with an illustration per service instead of project screenshots
 //    2. Built with: the platforms we work in
-//    3. Sound familiar?: three common problems and our answer
+//    3. Sound familiar?: three common problems, each set against
+//       what we do about it (a before / after comparison)
 //    4. Services: six core services
 //    5. Selected work: six real projects
 //    6. What you can count on: commitments, not claims
 //    7. How we work: four steps
-//    8. Pricing: the $100 starting point and what moves the price
-//    9. FAQ and the latest articles
-//   10. Enquiry: a short form, right on the page
+//    8. FAQ, with a help card and the free project brief beside it,
+//       then the latest articles
+//    9. Enquiry: a short form, right on the page
+//
+//  The separate pricing section was removed at the owner's request;
+//  the $100 starting price stays in the hero, the FAQ and the form.
 //
 //  Deliberately not here: testimonials (none are verified yet; see
 //  lib/testimonials.js), invented stats, and the sector and city link
@@ -51,9 +56,27 @@ export const metadata = {
 };
 
 const problems = [
-  ['The website looks fine, but the phone doesn’t ring.', 'We plan every page around one next step (call, book or enquire) and make it easy to find on every screen size.'],
-  ['Enquiries come in, then go quiet.', 'Forms feed a GoHighLevel pipeline with instant replies and reminders, so no lead waits for someone to remember it.'],
-  ['Every small change needs a developer.', 'We build on WordPress, Elementor or GoHighLevel with an editing set-up planned for your team, plus a handover that shows how.'],
+  {
+    icon: 'target',
+    problem: 'The website looks fine, but the phone doesn’t ring.',
+    detail: 'Visitors arrive, look around and leave without calling, booking or asking a question.',
+    fix: 'Pages built around one next step',
+    how: 'Every page leads to a single action (call, book or enquire), easy to find on every screen size.',
+  },
+  {
+    icon: 'funnel',
+    problem: 'Enquiries come in, then go quiet.',
+    detail: 'A form lands in an inbox, nobody replies for a day, and the lead has moved on.',
+    fix: 'An instant reply to every enquiry',
+    how: 'Forms feed a GoHighLevel pipeline with an automatic reply and reminders, so no lead is forgotten.',
+  },
+  {
+    icon: 'pen',
+    problem: 'Every small change needs a developer.',
+    detail: 'Updating a price, a photo or an opening time means an email, a wait and an invoice.',
+    fix: 'A website your team can edit',
+    how: 'Built on WordPress, Elementor or GoHighLevel with an editor set up for your team, plus a handover.',
+  },
 ];
 
 const offer = [
@@ -88,13 +111,6 @@ const steps = [
   ['Design', 'Page structure and a design you review and approve before anything is built.'],
   ['Build & connect', 'Website, forms and workflows built together and tested on every device.'],
   ['Launch & support', 'A clear handover, a support window, and care plans for what comes next.'],
-];
-
-const priceFactors = [
-  'How many pages and page templates you need',
-  'Features such as booking, payments or memberships',
-  'CRM, GoHighLevel and automation set-up',
-  'Copywriting, content migration and SEO work',
 ];
 
 const faqs = [
@@ -176,19 +192,43 @@ export default function Home() {
       {/* ── 3. SOUND FAMILIAR? ──────────────────────────────── */}
       <section className="h-section" aria-labelledby="problems-heading">
         <div className="h-wrap">
-          <div className="h-head h-head-center">
-            <Eyebrow>Sound familiar?</Eyebrow>
-            <h2 id="problems-heading">Most small-business websites have the same three problems.</h2>
+          <div className="h-head">
+            <div>
+              <Eyebrow>Sound familiar?</Eyebrow>
+              <h2 id="problems-heading">Most small-business websites have the same three problems.</h2>
+            </div>
+            <p className="h-head-aside">Each one costs you enquiries. Here is what we change, and why it works.</p>
           </div>
-          <ol className="h-problems">
-            {problems.map(([problem, fix], i) => (
-              <li key={problem} className="h-card">
-                <span className="h-problem-no" aria-hidden="true">0{i + 1}</span>
-                <h3>{problem}</h3>
-                <p><strong>What we do:</strong> {fix}</p>
+          <div className="h-pf">
+            <div className="h-pf-labels" aria-hidden="true">
+              <span>The problem</span>
+              <span>What we do about it</span>
+            </div>
+            <ol className="h-pf-list">
+            {problems.map((p, i) => (
+              <li key={p.fix} className="h-pf-row">
+                <div className="h-pf-problem">
+                  <span className="h-pf-no" aria-hidden="true">0{i + 1}</span>
+                  <div>
+                    <h3>{p.problem}</h3>
+                    <p>{p.detail}</p>
+                  </div>
+                </div>
+                <span className="h-pf-arrow" aria-hidden="true"><Arrow /></span>
+                <div className="h-pf-fix">
+                  <span className="h-icon"><Icon name={p.icon} color="currentColor" size={20} /></span>
+                  <div>
+                    <p className="h-pf-fix-title"><span className="h-visually-hidden">What we do: </span>{p.fix}</p>
+                    <p>{p.how}</p>
+                  </div>
+                </div>
               </li>
             ))}
-          </ol>
+            </ol>
+          </div>
+          <p className="h-pf-cta">
+            Recognise one of these? <Link href="#enquire" className="h-link">Tell us about it <Arrow /></Link>
+          </p>
         </div>
       </section>
 
@@ -289,43 +329,34 @@ export default function Home() {
         </div>
       </section>
 
-      {/* ── 8. PRICING ──────────────────────────────────────── */}
-      <section className="h-section h-pricing-wrap" aria-labelledby="pricing-heading">
-        <div className="h-wrap">
-          <div className="h-pricing">
-            <div className="h-pricing-main">
-              <Eyebrow>Pricing</Eyebrow>
-              <h2 id="pricing-heading">Projects start from <em>${site.pricing.from}.</em></h2>
-              <p>{site.pricing.note}</p>
-              <div className="h-actions">
-                <Link href="#enquire" className="h-btn h-btn-dark">Get your itemised quote <Arrow /></Link>
-              </div>
-            </div>
-            <div className="h-pricing-side">
-              <p className="h-pricing-title">What moves the price</p>
-              <ul>
-                {priceFactors.map((f) => (
-                  <li key={f}>
-                    <svg width="18" height="18" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="m5 12.5 4.5 4.5L19 7.5" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" /></svg>
-                    {f}
-                  </li>
-                ))}
-              </ul>
-              <p className="h-pricing-brief">
-                Not ready to talk yet? <Link href="/resources/website-project-brief" className="h-link">Use our free project brief <Arrow diagonal /></Link>
-              </p>
-            </div>
-          </div>
-        </div>
-      </section>
-
-      {/* ── 9. FAQ + LATEST ─────────────────────────────────── */}
+      {/* ── 8. FAQ + LATEST ─────────────────────────────────── */}
       <section className="h-section h-tint" aria-labelledby="faq-heading">
         <div className="h-wrap h-faq">
           <div className="h-faq-intro">
             <Eyebrow>Questions</Eyebrow>
             <h2 id="faq-heading">Good questions, clear answers.</h2>
-            <p>Something else in mind? Email <a href={`mailto:${site.email}`} className="h-link">{site.email}</a></p>
+            <p>The questions we hear most before a project starts. Something else in mind? Ask us directly.</p>
+
+            <div className="h-help">
+              <span className="h-help-mark" aria-hidden="true"><LogoMark variant="mono" size={150} /></span>
+              <p className="h-help-kicker">Still deciding?</p>
+              <h3>Talk it through with the person who’d build it.</h3>
+              <p>Send a few lines about your project. You get a reply with a few questions and a clear next step, never a sales sequence.</p>
+              <div className="h-help-actions">
+                <Link href="#enquire" className="h-btn h-btn-primary">Ask a question <Arrow /></Link>
+                <a href={`mailto:${site.email}`} className="h-help-mail">{site.email}</a>
+              </div>
+              <p className="h-help-meta">Replies Monday to Saturday</p>
+            </div>
+
+            <Link href="/resources/website-project-brief" className="h-brief">
+              <span className="h-icon"><Icon name="grid" color="currentColor" size={20} /></span>
+              <span>
+                <strong>Free website project brief</strong>
+                <span>Plan your pages, features and goals in six short sections. Copy or download it, no signup.</span>
+              </span>
+              <Arrow diagonal />
+            </Link>
           </div>
           <div className="h-faq-list">
             {faqs.map(([q, a], i) => (
@@ -359,7 +390,7 @@ export default function Home() {
         )}
       </section>
 
-      {/* ── 10. ENQUIRY ─────────────────────────────────────── */}
+      {/* ── 9. ENQUIRY ─────────────────────────────────────── */}
       <section className="h-enquire-wrap" id="enquire" aria-labelledby="enquire-heading">
         <div className="h-wrap">
           <div className="h-enquire">

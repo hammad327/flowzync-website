@@ -1,6 +1,7 @@
 'use client';
 import { useEffect, useRef, useState } from 'react';
 import Link from 'next/link';
+import { Icon } from '@/components/Icons';
 
 // ─────────────────────────────────────────────────────────────
 //  HOMEPAGE HERO
@@ -8,11 +9,11 @@ import Link from 'next/link';
 //  The owner's preferred three-slide hero (Websites · Funnels & CRM ·
 //  Automation, each with its own colour theme), redesigned with the
 //  ui-ux-pro-max checklist:
-//  · Each slide pairs its message with a simple illustration of how
-//    that service works (a page, a customer journey, a workflow). They
-//    are decorative diagrams built in HTML and CSS: no screenshots, no
-//    client work and no numbers, so nothing on them can be mistaken
-//    for a claim.
+//  · Each slide pairs its message with a structured panel in one
+//    shared frame: what goes into every website, the funnel journey
+//    from first click to booked call, and an example follow-up
+//    workflow. Built in HTML and CSS: no screenshots, no client work
+//    and no numbers.
 //  · The price line sits under every call to action.
 //  · Auto-advance is driven by a visible progress bar on the active tab.
 //    It stops on hover, focus or the pause button, and never runs when
@@ -47,27 +48,55 @@ const slides = [
 const DURATION = 9; // seconds per slide
 
 function Tick() {
-  return <svg width="14" height="14" viewBox="0 0 24 24" fill="none"><path d="m5 12.5 4.5 4.5L19 7.5" stroke="currentColor" strokeWidth="3" strokeLinecap="round" strokeLinejoin="round" /></svg>;
+  return <svg width="14" height="14" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="m5 12.5 4.5 4.5L19 7.5" stroke="currentColor" strokeWidth="3" strokeLinecap="round" strokeLinejoin="round" /></svg>;
 }
 
-// Websites: a clean page wireframe with two notes about what matters.
-function SiteArt() {
+// One frame for all three slides: a header, the content, and the
+// platforms it is built on, so the hero reads as one consistent system.
+function Panel({ icon, title, sub, badge, tools, children }) {
   return (
-    <div className="hs-art hs-art-site" aria-hidden="true">
-      <div className="hs-win">
-        <div className="hs-win-bar"><i /><i /><i /><span /></div>
-        <div className="hs-site">
-          <div className="hs-site-nav"><b /><span /><span /><span /><em>Book a call</em></div>
-          <div className="hs-site-hero">
-            <div className="hs-site-copy"><span /><span /><span className="short" /><em>Get a quote</em></div>
-            <div className="hs-site-media"><span /></div>
+    <div className="hs-art">
+      <div className="hs-card">
+        <div className="hs-card-top">
+          <span className="hs-card-icon"><Icon name={icon} color="currentColor" size={20} /></span>
+          <div className="hs-card-title">
+            <p>{title}</p>
+            <small>{sub}</small>
           </div>
-          <div className="hs-site-cards"><span /><span /><span /></div>
+          {badge && <span className="hs-live">{badge}</span>}
+        </div>
+        <div className="hs-card-body">{children}</div>
+        <div className="hs-card-foot">
+          <small>Built with</small>
+          <ul>{tools.map((t) => <li key={t}>{t}</li>)}</ul>
         </div>
       </div>
-      <p className="hs-note hs-note-a"><span><Tick /></span>Works on every screen</p>
-      <p className="hs-note hs-note-b"><span><Tick /></span>Easy for your team to edit</p>
     </div>
+  );
+}
+
+// Websites: what goes into the build, so the first screen says
+// something useful rather than showing a picture of a page.
+const included = [
+  ['Designed for your brand', 'Layouts planned around your customers'],
+  ['Mobile-first build', 'Checked on phone, tablet and desktop'],
+  ['SEO foundations', 'Titles, schema, sitemap and fast pages'],
+  ['Connected forms', 'Enquiries go to your inbox or CRM'],
+  ['Easy to edit', 'An editor set up for your team'],
+  ['Support after launch', 'Help once the site is live'],
+];
+function SiteArt() {
+  return (
+    <Panel icon="palette" title="What goes into every website" sub="Planned in from the first call" tools={['WordPress', 'Elementor', 'WooCommerce']}>
+      <ul className="hs-included">
+        {included.map(([t, d]) => (
+          <li key={t}>
+            <span className="hs-tick"><Tick /></span>
+            <span><b>{t}</b><small>{d}</small></span>
+          </li>
+        ))}
+      </ul>
+    </Panel>
   );
 }
 
@@ -80,17 +109,14 @@ const journey = [
 ];
 function JourneyArt() {
   return (
-    <div className="hs-art" aria-hidden="true">
-      <div className="hs-card">
-        <p className="hs-card-head">Customer journey</p>
-        <ol className="hs-flow">
-          {journey.map(([t, d], i) => (
-            <li key={t}><span className="hs-flow-dot">{i + 1}</span><div><b>{t}</b><small>{d}</small></div></li>
-          ))}
-          <li className="hs-flow-end"><span className="hs-flow-dot"><Tick /></span><div><b>Call booked</b><small>The next step is on the calendar</small></div></li>
-        </ol>
-      </div>
-    </div>
+    <Panel icon="funnel" title="From first click to booked call" sub="A GoHighLevel funnel, end to end" tools={['GoHighLevel', 'Calendars', 'Pipelines']}>
+      <ol className="hs-flow">
+        {journey.map(([t, d], i) => (
+          <li key={t}><span className="hs-flow-dot">{i + 1}</span><div><b>{t}</b><small>{d}</small></div></li>
+        ))}
+        <li className="hs-flow-end"><span className="hs-flow-dot"><Tick /></span><div><b>Call booked</b><small>The next step is on the calendar</small></div></li>
+      </ol>
+    </Panel>
   );
 }
 
@@ -104,16 +130,13 @@ const workflow = [
 ];
 function WorkflowArt() {
   return (
-    <div className="hs-art" aria-hidden="true">
-      <div className="hs-card">
-        <p className="hs-card-head">New enquiry follow-up <span className="hs-live">Active</span></p>
-        <ol className="hs-steps">
-          {workflow.map(([k, t]) => (
-            <li key={t}><small>{k}</small><b>{t}</b></li>
-          ))}
-        </ol>
-      </div>
-    </div>
+    <Panel icon="bolt" title="New enquiry follow-up" sub="Runs on its own, every time" badge="Example" tools={['GoHighLevel', 'Zapier', 'Make']}>
+      <ol className="hs-steps">
+        {workflow.map(([k, t]) => (
+          <li key={t}><small>{k}</small><b>{t}</b></li>
+        ))}
+      </ol>
+    </Panel>
   );
 }
 
