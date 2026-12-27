@@ -13,3 +13,7 @@ Start with the visitor's question and the action the page should make easy. Insp
 - When choosing between directions, compare them against the same visitor task, visual clarity, brand fit and accessibility criteria. Separate aesthetic preferences from failures a reviewer can reproduce.
 
 Return the strongest direction, what to preserve and the highest-impact correction with its location and a visual acceptance check. Never infer conversion gains from a screenshot.
+
+## Isolate the cause
+
+Write one sentence naming the mismatch between the brief and the screen. Change one variable in a proposed comparison and keep the rest fixed. If using references, first state the question they should answer. Consider a reference outside web design, such as a timetable for comparing availability. Record why its hierarchy helps here and where it would fail.

@@ -13,3 +13,7 @@ Identify the reader. For a client, explain the visitor's difficulty and the deci
 4. For portfolio work, compare claims with `lib/projects.js` and the approved assets referenced by `lib/projectShots.js`. Remove private details, unpublished customer information and unsupported testimonials.
 
 Close with the outstanding decision or next validation step, naming the evidence that would change the recommendation. A draft stays a draft until publication is requested.
+
+## Tailor the handoff
+
+Lead with the recipient’s problem. Pick the closest one or two approved projects, state a supported outcome for each, then show how the decision produced it or explain where causality is uncertain. Link the wider portfolio last. When launch materials are requested, reuse the verified before-and-after views in one accessible format such as a captioned walkthrough. Check permissions and remove personal data before sharing.

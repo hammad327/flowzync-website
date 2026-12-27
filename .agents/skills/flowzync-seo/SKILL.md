@@ -39,3 +39,10 @@ Output a prioritized table with affected URL or template, observed evidence, cau
 ## Research references
 
 For intent mapping, content refreshes, AI visibility and the limits of the video evidence, read [video decisions](references/videos.md). For crawl triage, query analysis and evaluating location pages, apply the [channel checklist](references/channel.md). Use current first-party documentation when advice conflicts. Never publish a location claim based only on keyword demand.
+
+## Checks that change the recommendation
+
+- For query research, reuse a dated brief with buyer, offer boundaries, market, language, proof and next action. Separate observed demand from inferred questions. Assess organic competition from relevant results. Paid advertiser competition cannot substitute for this assessment.
+- For indexing, compare intended public URLs with the reachable link graph. Record click depth, parent hub, contextual inbound links and template links separately. Investigate excluded URLs before recommending a fix. A crawled but unindexed status alone cannot diagnose poor quality. For each proposed link specify source, placement, anchor, destination and reader benefit.
+- For a template issue, compare the initial response with the rendered page and a sibling URL. Check breadcrumb destinations, preview image availability and redirects. Recommend a permanent redirect only for a genuine replacement. Otherwise consider a proper 404 or 410 for removed content.
+- For measurement, verify that a successful test enquiry counts once and a failed attempt counts zero times in an isolated, consent-aware test. Do not transmit test leads or personal data to production. For AI comparisons, hold queries, locale and platform constant, report the denominator and separate missing observations from zero citations.

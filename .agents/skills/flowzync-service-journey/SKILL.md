@@ -13,3 +13,7 @@ Identify the visitor's immediate decision, what they already know and what proof
 4. Check the next action on mobile. For example, trace the Funnels & CRM hero tab to its service detail or quote form, verify the service choice and check that someone unsure of the right option has a way forward.
 
 Deliver the proposed path, the biggest unresolved question and one testable improvement. Define success and a guardrail using existing permitted measurement, such as completed enquiries alongside validation errors. Label any proposed tracking separately.
+
+## Check what the change displaces
+
+Before sketching, identify the visitor task, intended outcome and adjacent step at risk. Pair a primary measure such as qualified enquiries with guardrails such as abandoned forms and avoidable clarification requests. Specify denominators and the comparison period. If a banner hides pricing or timing, check whether early disclosure would reduce confusion. Never hide a choice to improve a completion metric. Trace research themes to anonymized evidence and preserve counterexamples.

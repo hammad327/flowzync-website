@@ -1,15 +1,27 @@
-# Design video evidence and Flowzync adaptations
+# Design review for Flowzync
 
-The [Saptarshi Prakash video](https://www.youtube.com/watch?v=eCKihdfJtlg) covers seven human design competencies. Its public description lists skill chapters at 01:28, 02:31, 03:51, 04:56, 06:14, 08:49 and 10:46, followed by a recap at 11:28. The description includes no repository links for five installable packages. The public caption track returned an empty response. The description and chapter markers were available. The spoken lessons and exact chapter labels remain unverified.
+[Saptarshi Prakash’s lesson](https://www.youtube.com/watch?v=eCKihdfJtlg) demonstrates five AI-assisted tasks in the opening 88 seconds. It then recommends seven human skills. The five project workflows below are original adaptations. The presenter does not supply five installable packages.
 
-The five skills below are original workflows tailored to this repository. They translate the themes the author identifies in the description into practical design and review tasks. They do not claim to reproduce seven individual lessons.
+## Check the five generated outputs
 
-| Theme | Flowzync skill | Example review |
+| Output | Review before relying on it |
+| --- | --- |
+| High-fidelity wireframe | Compare the hierarchy with the brief and the narrowest supported layout. |
+| Style guide | Trace one button through semantic tokens to the implemented component. |
+| UX copy | Check error recovery, truthful response times and the first empty state. |
+| Interview summary | Trace each theme to anonymized observations, retain contradictory examples and label inferred needs. Never publish raw interviews. |
+| Clickable prototype | Use synthetic inputs to test failure and re-entry as well as success. |
+
+## Seven lessons applied across five workflows
+
+| Chapter | Workflow | Flowzync example |
 | --- | --- | --- |
-| Design judgment and taste | flowzync-visual-review | Compare all three service themes at matched viewport sizes. |
-| Product understanding | flowzync-service-journey | Walk the path from a search landing page to an informed quote request. |
-| Design systems for AI-assisted work | flowzync-design-system | Write an implementation brief grounded in current components and colour roles. |
-| Prototypes and critical review of AI output | flowzync-interaction-testing | Reproduce keyboard and form recovery states in isolation. |
-| Presentation | flowzync-design-rationale | Explain the tradeoff and separate verified behaviour from unmeasured business impact. |
+| [01:28](https://youtu.be/eCKihdfJtlg?t=88) Diagnosis | flowzync-visual-review | Isolate the decorative element competing with the quote action. |
+| [02:31](https://youtu.be/eCKihdfJtlg?t=151) Finishing | flowzync-interaction-testing | Test long names, slow feedback and retry states. |
+| [03:51](https://youtu.be/eCKihdfJtlg?t=231) Adjacent work | flowzync-design-rationale | If requested, derive a captioned walkthrough from a verified feature. |
+| [04:56](https://youtu.be/eCKihdfJtlg?t=296) Judgment | flowzync-visual-review | Explain why a reference helps a buyer compare options. |
+| [06:14](https://youtu.be/eCKihdfJtlg?t=374) Design systems | flowzync-design-system | Verify that the quote button inherits the right theme. |
+| [08:49](https://youtu.be/eCKihdfJtlg?t=529) Product thinking | flowzync-service-journey | Compare enquiry quality with form completion and support burden. |
+| [10:46](https://youtu.be/eCKihdfJtlg?t=646) Presentation | flowzync-design-rationale | Select relevant projects and show the verified result first. |
 
-Accessibility checks draw on [WCAG 2.2](https://www.w3.org/TR/WCAG22/), [W3C carousel guidance](https://www.w3.org/WAI/tutorials/carousels/) and [W3C form notifications](https://www.w3.org/WAI/tutorials/forms/notifications/). These checks support usability. They imply no guaranteed ranking or conversion improvement.
+At [11:28](https://youtu.be/eCKihdfJtlg?t=688) the presenter revisits one example. For a Flowzync review, follow one quote journey end to end and connect every proposed change to evidence. Check [WCAG 2.2](https://www.w3.org/TR/WCAG22/) separately from design preferences.

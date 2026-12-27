@@ -16,3 +16,7 @@ Inspect `components/HomeHero.jsx` and `components/Nav.jsx` when relevant. Walk t
 Trace `components/HomeEnquiry.jsx` and the contact route separately. Locally simulate challenge loading and failure, missing fields, invalid input, delayed responses, repeated activation, rejection, retry and success. Verify that input survives recoverable errors, each error identifies a fix, status updates reach assistive technology and one action produces one intended submission. Preserve server validation and spam controls. Follow [W3C form guidance](https://www.w3.org/WAI/tutorials/forms/notifications/).
 
 Return the route, viewport, input method, starting state, steps, expected and observed outcome, and remaining gaps. Separate mocked behaviour from end-to-end evidence. A successful build alone does not verify interaction.
+
+## Stress the first visit
+
+Test first use, an empty result, maximum-length valid input, longer translated labels and a slow connection. Check that first activation produces immediate feedback, waiting has a useful explanation, and success stays perceivable long enough to understand. Include a recovery action for empty and failed states. Record the specific fixture that exposed each defect.

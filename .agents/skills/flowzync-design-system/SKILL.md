@@ -13,3 +13,7 @@ Inspect the current checkout first. Trace the target route to its component, sty
 - Give a coding agent a bounded brief containing the files, tokens, allowed variations, example real content, states, invariants and acceptance checks. Include what should stay unchanged. Review generated output against this brief.
 
 Report new tokens or variants with the reuse case, affected routes and verification evidence. If a change has only been specified, distinguish the proposal from completed implementation.
+
+## Test one component first
+
+Trace a button from primitive values through semantic roles to the React component. Check spacing, radius and type as well as colour. If design files are available, compare meaningful layer names, resizing behaviour and variant descriptions with the actual code. Document when to avoid each variant. Test a token change in an isolated preview and flag unexplained hard-coded overrides before extending the pattern.
