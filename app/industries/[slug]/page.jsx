@@ -34,6 +34,17 @@ export function generateMetadata({ params }) {
   };
 }
 
+// Illustrative tasks only. Never assign a client to a different industry.
+const sampleTasks = {
+  'ecommerce-and-retail': 'Choose a variant, confirm delivery options and review the basket before payment.',
+  'automotive-and-transport': 'Choose a workshop service, enter the vehicle details and request a suitable time.',
+  'veterinary-practices': 'Separate emergency phone instructions from routine appointment requests.',
+  'accountants-and-bookkeepers': 'Choose personal or business support and request an introductory call without sharing financial records.',
+  'recruitment-and-staffing': 'Give employers a vacancy form and candidates a separate route to open roles.',
+  'saas-and-technology': 'Choose a use case, see the relevant feature and book a tailored demonstration.',
+  'charities-and-nonprofits': 'Keep volunteering, donating and requesting support on distinct paths.',
+};
+
 export default function IndustryPage({ params }) {
   const i = getIndustry(params.slug);
   if (!i) notFound();
@@ -102,14 +113,25 @@ export default function IndustryPage({ params }) {
           <div className="sd-hero">
             <div className="rv rv-l in">
               <div className="eyebrow"><span className="pulse" />{i.trade}</div>
-              <h1>Websites for <span className="grad-txt">{i.trade.toLowerCase()}</span></h1>
-              <p className="lede" style={{ marginBottom: 32 }}>{i.intro}</p>
+              {i.slug === 'local-and-small-business' ? (
+                <h1>Local business websites for <span className="grad-txt">calls and bookings</span></h1>
+              ) : (
+                <h1>Websites for <span className="grad-txt">{i.trade.toLowerCase()}</span></h1>
+              )}
+              <p className="lede" style={{ marginBottom: 22 }}>{i.intro}</p>
+              {work[0] ? (
+                <p style={{ marginBottom: 22 }}><strong>Project example · </strong>{work[0].desc}</p>
+              ) : sampleTasks[i.slug] && (
+                <p style={{ marginBottom: 22 }}><strong>Example journey · </strong>{sampleTasks[i.slug]}</p>
+              )}
               <div style={{ display: 'flex', gap: 14, flexWrap: 'wrap' }}>
                 <Link href="/contact" className="btn btn-p">
                   <span>Get a quote</span>
                   <svg width="18" height="18" viewBox="0 0 24 24" fill="none"><path d="M5 12h14m-6-6 6 6-6 6" stroke="currentColor" strokeWidth="2.2" strokeLinecap="round" strokeLinejoin="round"/></svg>
                 </Link>
-                <Link href="/portfolio" className="btn btn-o"><span>See our work</span></Link>
+                <Link href={work[0] ? '/portfolio/' + work[0].slug : '/portfolio'} className="btn btn-o">
+                  <span>{work[0] ? 'View ' + work[0].title.split('—')[0].trim() : 'Browse the portfolio'}</span>
+                </Link>
               </div>
             </div>
             <div className="sd-media rv rv-s in" data-tilt>
@@ -216,24 +238,6 @@ export default function IndustryPage({ params }) {
         </div>
       </section>
 
-      {/* OTHER INDUSTRIES */}
-      <section style={{ paddingTop: 0 }}>
-        <div className="wrap">
-          <div className="sec-head rv">
-            <div className="eyebrow"><span className="pulse" />Other trades</div>
-            <h2>We also build for <span className="grad-txt">these</span></h2>
-          </div>
-          <div className="ind-mini">
-            {industries.filter((o) => o.slug !== i.slug).map((o) => (
-              <Link href={`/industries/${o.slug}`} key={o.slug} className="ind-minicard rv">
-                <b>{o.title}</b>
-                <span>{o.trade}</span>
-              </Link>
-            ))}
-          </div>
-        </div>
-      </section>
-
       {work.length > 0 && (
         <section style={{ paddingTop: 0 }}>
           <div className="wrap">
@@ -254,6 +258,24 @@ export default function IndustryPage({ params }) {
           </div>
         </section>
       )}
+
+      {/* OTHER INDUSTRIES */}
+      <section style={{ paddingTop: 0 }}>
+        <div className="wrap">
+          <div className="sec-head rv">
+            <div className="eyebrow"><span className="pulse" />Other trades</div>
+            <h2>We also build for <span className="grad-txt">these</span></h2>
+          </div>
+          <div className="ind-mini">
+            {industries.filter((o) => o.slug !== i.slug).map((o) => (
+              <Link href={`/industries/${o.slug}`} key={o.slug} className="ind-minicard rv">
+                <b>{o.title}</b>
+                <span>{o.trade}</span>
+              </Link>
+            ))}
+          </div>
+        </div>
+      </section>
 
       {reading.length > 0 && (
         <section style={{ paddingTop: 0 }}>

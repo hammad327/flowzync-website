@@ -1,7 +1,22 @@
 // POST /api/leads — public: the contact form and Zync both post here.
-import { createLead } from '@/lib/leads';
+import { validReplyEmail } from '@/lib/replyEmail';
+import { createLead, usingDatabase } from '@/lib/leads';
 import { notifyNewLead } from '@/lib/notify';
 import { verifyChallenge } from '@/lib/challenge';
+
+// A memory-only record can vanish on a serverless instance. Require an
+// accepted notification before acknowledging that path in production.
+async function deliverFallback(lead) {
+  try {
+    const result = await notifyNewLead(lead);
+    if (result?.sent) return Response.json({ ok: true, id: lead.id, degraded: true });
+  } catch {
+    console.error('Lead fallback delivery failed');
+  }
+  return Response.json({
+    ok: false, error: 'We could not confirm delivery. Please retry or email us directly.',
+  }, { status: 503 });
+}
 
 export async function POST(req) {
   try {
@@ -22,14 +37,23 @@ export async function POST(req) {
           error:
             failed === 'wrong-answer'
               ? "That answer wasn't quite right — please try again."
-              : 'We could not verify that submission. Please refresh and try again.',
+              : 'We could not verify that submission. Please answer the new question and try again.',
           hint: `captcha-${failed}`,
         },
         { status: 400 }
       );
     }
 
-    const lead = await createLead(body);
+    const name = typeof body.name === 'string' && body.name.trim();
+    const phone = typeof body.phone === 'string' && body.phone.trim();
+    const email = typeof body.email === 'string' && body.email.trim();
+    const phoneOnly = body.source === 'chatbot' && phone && !email;
+    if (!name || (!phoneOnly && !validReplyEmail(email))) {
+      return Response.json({ ok: false, error: !name ? 'Please enter your name.' : 'Please enter a valid reply email.' }, { status: 400 });
+    }
+    const lead = await createLead({ ...body, status: 'New' });
+    if (lead.alreadySaved) return Response.json({ ok: true, id: lead.id });
+    if (!usingDatabase && process.env.NODE_ENV === 'production') return deliverFallback(lead);
     // Email notification is best-effort: a mail failure must never
     // lose the lead, because the record is already stored.
     notifyNewLead(lead)
@@ -37,13 +61,7 @@ export async function POST(req) {
       .catch((e) => console.error('Lead email failed:', e));
     return Response.json({ ok: true, id: lead.id });
   } catch (err) {
-    // The database was unreachable but the lead was kept in memory and
-    // emailed. From the visitor's point of view this succeeded — showing
-    // them an error would only make them give up or submit twice.
-    if (err.degraded && err.lead) {
-      notifyNewLead(err.lead).catch((e) => console.error('Lead email failed:', e));
-      return Response.json({ ok: true, id: err.lead.id, degraded: true });
-    }
+    if (err.degraded && err.lead) return deliverFallback(err.lead);
 
     // Full detail goes to the server log (Vercel → Logs), never to the
     // visitor. But a short diagnostic hint is safe and saves a lot of

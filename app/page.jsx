@@ -14,39 +14,8 @@ import { hreflangFor } from '@/lib/locales';
 import { openGraph, twitterCard } from '@/lib/meta';
 import './home.css';
 
-// ─────────────────────────────────────────────────────────────
-//  HOMEPAGE
-//
-//  Designed with the ui-ux-pro-max skill. Its recommendation for a
-//  service business that wants enquiries was a funnel (problem →
-//  solution → action) on a Trust & Authority base: real proof,
-//  transparent pricing and a low-friction form. Style: Minimalism &
-//  Swiss, in the Flowzync brand colours and Manrope.
-//
-//    1. Hero: the owner's three-slide hero, redesigned (HomeHero)
-//       with an illustration per service instead of project screenshots
-//    2. Built with: the platforms we work in
-//    3. Sound familiar?: three common problems, each set against
-//       what we do about it (a before / after comparison)
-//    4. Services: six core services
-//    5. Selected work: six real projects
-//    6. What you can count on: commitments, not claims
-//    7. How we work: four steps
-//    8. FAQ, with a help card and the free project brief beside it,
-//       then the latest articles
-//    9. Enquiry: a short form, right on the page
-//
-//  The separate pricing section was removed at the owner's request;
-//  the $100 starting price stays in the hero, the FAQ and the form.
-//
-//  Deliberately not here: testimonials (none are verified yet; see
-//  lib/testimonials.js), invented stats, and the sector and city link
-//  lines, which the owner asked to remove. Those pages stay reachable
-//  from the navigation and footer.
-// ─────────────────────────────────────────────────────────────
-
-const title = 'Custom Website Design & Business Automation | Flowzync';
-const description = 'Custom website design, WordPress development, GoHighLevel funnels and business automation. Connect your website to a better customer journey with Flowzync.';
+const title = 'Small Business Web Design & Automation | Flowzync';
+const description = 'Flowzync builds WordPress websites and connects forms, bookings and GoHighLevel follow-ups for small businesses. See our work and request a tailored quote.';
 export const metadata = {
   title: { absolute: title },
   description,
@@ -55,32 +24,8 @@ export const metadata = {
   twitter: twitterCard({ title, description }),
 };
 
-const problems = [
-  {
-    icon: 'target',
-    problem: 'The website looks fine, but the phone doesn’t ring.',
-    detail: 'Visitors arrive, look around and leave without calling, booking or asking a question.',
-    fix: 'Pages built around one next step',
-    how: 'Every page leads to a single action (call, book or enquire), easy to find on every screen size.',
-  },
-  {
-    icon: 'funnel',
-    problem: 'Enquiries come in, then go quiet.',
-    detail: 'A form lands in an inbox, nobody replies for a day, and the lead has moved on.',
-    fix: 'An instant reply to every enquiry',
-    how: 'Forms feed a GoHighLevel pipeline with an automatic reply and reminders, so no lead is forgotten.',
-  },
-  {
-    icon: 'pen',
-    problem: 'Every small change needs a developer.',
-    detail: 'Updating a price, a photo or an opening time means an email, a wait and an invoice.',
-    fix: 'A website your team can edit',
-    how: 'Built on WordPress, Elementor or GoHighLevel with an editor set up for your team, plus a handover.',
-  },
-];
-
 const offer = [
-  ['custom-website-design', 'palette', 'Custom website design', 'A site designed around your business and customers, not a template with your logo on it.'],
+  ['custom-website-design', 'palette', 'Custom website design', 'Make it easy to compare services, see relevant projects and ask for a quote.'],
   ['wordpress-website-design', 'layers', 'WordPress & Elementor', 'Fast, editable WordPress sites with the forms, pages and plugins you actually need.'],
   ['woocommerce-development', 'cart', 'WooCommerce stores', 'Products, payments, shipping and tax set up end to end, ready for your first order.'],
   ['ghl-funnels', 'funnel', 'GoHighLevel funnels', 'Landing pages, booking journeys and pipelines that move a visitor to a booked call.'],
@@ -89,33 +34,21 @@ const offer = [
 ];
 
 const featuredWork = [
-  ['roller-shutters-online', 'A WooCommerce store with made-to-measure product options.'],
-  ['5-star-quality-hvac', 'A home-services site built around urgent calls.'],
-  ['crown-build-constructions', 'A corporate WordPress site for a construction company.'],
-  ['das-care-services', 'A WordPress website for a home care provider.'],
-  ['business-coach-funnel', 'A GoHighLevel coaching funnel from opt-in to booked call.'],
-  ['medway-drain-services', 'An emergency drainage site where the number is never far away.'],
-];
-
-const commitments = [
-  ['shield', 'The price is agreed first', 'You get an itemised quote and a written scope before any work starts. No hourly billing.'],
-  ['layers', 'One team, the whole journey', 'Website, CRM and automation planned together, so nothing is lost between suppliers.'],
-  ['pen', 'Talk to the people building it', 'No account managers in the middle. Your questions go straight to the person doing the work.'],
-  ['grid', 'Built for your team to edit', 'Editing is planned around the people who will use it, with handover guidance at launch.'],
-  ['code', 'You own what we make', 'The finished site and its design files are yours outright on final payment.'],
-  ['target', 'Support after launch', 'Every project includes a support window, and care plans cover updates, security and backups.'],
+  ['roller-shutters-online', 'Choose dimensions, finishes and installation options before ordering made-to-measure shutters.'],
+  ['business-coach-funnel', 'Read about the coaching programme, get answers and choose a time for a strategy call.'],
+  ['elevate-assist-automation', 'Find the right support for a growing team, from CRM management to email campaigns.'],
 ];
 
 const steps = [
-  ['Discover', 'A short call or written brief. We agree the scope and send an itemised quote.'],
+  ['Discover', 'Tell us who you serve and where customers get stuck. We’ll agree the scope in writing.'],
   ['Design', 'Page structure and a design you review and approve before anything is built.'],
-  ['Build & connect', 'Website, forms and workflows built together and tested on every device.'],
+  ['Build & connect', 'We test forms, bookings and follow-ups on mobile and desktop.'],
   ['Launch & support', 'A clear handover, a support window, and care plans for what comes next.'],
 ];
 
 const faqs = [
   ['What does Flowzync do?', 'Flowzync is a remote web design and GoHighLevel studio working with businesses worldwide. It designs and builds custom websites, WordPress and Elementor sites, WooCommerce stores, landing pages and GoHighLevel funnels, and sets up CRMs, follow-up automation, technical SEO and ongoing website care.'],
-  ['How much does a website or automation project cost?', 'Projects start from $100. The final cost depends on the pages, functionality and integrations you need. Tell us about your business and we will provide an itemised proposal with the scope agreed before work starts.'],
+  ['How much does a website or automation project cost?', 'We send a private, itemised quote after reviewing your pages, features and integrations. You can review the scope and timeline before deciding.'],
   ['How long does a project take?', 'It depends on the scope. A single landing page is far quicker than a full website with a CRM behind it. Your quote includes a timeline, agreed in writing before work starts.'],
   ['What do you need from me to get started?', 'A short description of your business, who your customers are, the pages or features you think you need, and a few websites you like. Our free project brief template walks you through it.'],
   ['Can you improve my existing website?', 'Yes. We can review the design, content, technical SEO and performance of your current website. Depending on what you need, we can improve the existing site or plan a redesign while keeping important URLs and content in place.'],
@@ -123,8 +56,6 @@ const faqs = [
   ['Will I be able to edit my website after launch?', 'Yes. We plan the editing experience around your team and provide handover guidance. Ongoing care plans are available for updates, security, backups and content changes.'],
   ['Can you connect my website to GoHighLevel?', 'Yes. We connect forms, calendars, pipelines and follow-up workflows in GoHighLevel. We can also connect tools through Zapier and Make, depending on your current systems.'],
 ];
-
-const platforms = ['WordPress', 'Elementor', 'WooCommerce', 'GoHighLevel', 'Zapier', 'Make'];
 
 const projectName = (p) => p.title.split(' — ')[0];
 
@@ -178,92 +109,13 @@ export default function Home() {
     <div className="home">
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(schema).replace(/</g, '\\u003c') }} />
 
-      {/* ── 1. HERO ─────────────────────────────────────────── */}
-      <HomeHero priceLabel={site.pricing.label} />
-
-      {/* ── 2. BUILT WITH ───────────────────────────────────── */}
-      <div className="h-platforms">
-        <div className="h-wrap h-platforms-inner">
-          <p>Built with the platforms<br /> your business already uses</p>
-          <ul>{platforms.map((p) => <li key={p}>{p}</li>)}</ul>
-        </div>
-      </div>
-
-      {/* ── 3. SOUND FAMILIAR? ──────────────────────────────── */}
-      <section className="h-section" aria-labelledby="problems-heading">
-        <div className="h-wrap">
-          <div className="h-head">
-            <div>
-              <Eyebrow>Sound familiar?</Eyebrow>
-              <h2 id="problems-heading">Most small-business websites have the same three problems.</h2>
-            </div>
-            <p className="h-head-aside">Each one costs you enquiries. Here is what we change, and why it works.</p>
-          </div>
-          <div className="h-pf">
-            <div className="h-pf-labels" aria-hidden="true">
-              <span>The problem</span>
-              <span>What we do about it</span>
-            </div>
-            <ol className="h-pf-list">
-            {problems.map((p, i) => (
-              <li key={p.fix} className="h-pf-row">
-                <div className="h-pf-problem">
-                  <span className="h-pf-no" aria-hidden="true">0{i + 1}</span>
-                  <div>
-                    <h3>{p.problem}</h3>
-                    <p>{p.detail}</p>
-                  </div>
-                </div>
-                <span className="h-pf-arrow" aria-hidden="true"><Arrow /></span>
-                <div className="h-pf-fix">
-                  <span className="h-icon"><Icon name={p.icon} color="currentColor" size={20} /></span>
-                  <div>
-                    <p className="h-pf-fix-title"><span className="h-visually-hidden">What we do: </span>{p.fix}</p>
-                    <p>{p.how}</p>
-                  </div>
-                </div>
-              </li>
-            ))}
-            </ol>
-          </div>
-          <p className="h-pf-cta">
-            Recognise one of these? <Link href="#enquire" className="h-link">Tell us about it <Arrow /></Link>
-          </p>
-        </div>
-      </section>
-
-      {/* ── 4. SERVICES ─────────────────────────────────────── */}
-      <section className="h-section h-tint" aria-labelledby="services-heading">
-        <div className="h-wrap">
-          <div className="h-head">
-            <div>
-              <Eyebrow>What we do</Eyebrow>
-              <h2 id="services-heading">Your website and everything behind it, from one team.</h2>
-            </div>
-            <p className="h-head-aside">
-              <Link href="/services" className="h-link">All {services.length} services <Arrow diagonal /></Link>
-            </p>
-          </div>
-          <div className="h-services">
-            {offer.map(([slug, icon, name, text]) => (
-              <Link key={slug} href={`/services/${slug}`} className="h-card h-service">
-                <span className="h-icon"><Icon name={icon} color="currentColor" size={22} /></span>
-                <h3>{name}</h3>
-                <p>{text}</p>
-                <span className="h-service-more">Learn more <Arrow /></span>
-              </Link>
-            ))}
-          </div>
-        </div>
-      </section>
-
-      {/* ── 5. SELECTED WORK ────────────────────────────────── */}
-      <section className="h-section" aria-labelledby="work-heading">
+      <HomeHero />
+      <section className="h-section" id="work" aria-labelledby="work-heading">
         <div className="h-wrap">
           <div className="h-head">
             <div>
               <Eyebrow>Selected work</Eyebrow>
-              <h2 id="work-heading">Real projects for real businesses.</h2>
+              <h2 id="work-heading">What can your customers do?</h2>
             </div>
             <p className="h-head-aside">
               <Link href="/portfolio" className="h-link">View all {projects.length} projects <Arrow diagonal /></Link>
@@ -286,35 +138,37 @@ export default function Home() {
         </div>
       </section>
 
-      {/* ── 6. WHAT YOU CAN COUNT ON ────────────────────────── */}
-      <section className="h-section h-dark" aria-labelledby="why-heading">
+      <section className="h-section h-tint" aria-labelledby="services-heading">
         <div className="h-wrap">
           <div className="h-head">
             <div>
-              <Eyebrow light>Why Flowzync</Eyebrow>
-              <h2 id="why-heading">What you can count on.</h2>
+              <Eyebrow>What we do</Eyebrow>
+              <h2 id="services-heading">What does your business need next?</h2>
             </div>
-            <p className="h-head-aside">Plain commitments about how we work, not promises about results nobody can guarantee.</p>
+            <p className="h-head-aside">
+              <Link href="/services" className="h-link">All {services.length} services <Arrow diagonal /></Link>
+            </p>
           </div>
-          <ul className="h-why">
-            {commitments.map(([icon, t, d]) => (
-              <li key={t}>
-                <span className="h-icon h-icon-dark"><Icon name={icon} color="currentColor" size={20} /></span>
-                <h3>{t}</h3>
-                <p>{d}</p>
-              </li>
+          <div className="h-services">
+            {offer.map(([slug, icon, name, text]) => (
+              <Link key={slug} href={`/services/${slug}`} className="h-card h-service">
+                <span className="h-icon"><Icon name={icon} color="currentColor" size={22} /></span>
+                <h3>{name}</h3>
+                <p>{text}</p>
+                <span className="h-service-more">Explore {name} <Arrow /></span>
+              </Link>
             ))}
-          </ul>
+          </div>
+          <p className="h-related">Already using GoHighLevel? <Link className="h-link" href="/services/ghl-crm-setup">Explore CRM setup <Arrow /></Link></p>
         </div>
       </section>
 
-      {/* ── 7. HOW WE WORK ──────────────────────────────────── */}
       <section className="h-section" aria-labelledby="process-heading">
         <div className="h-wrap">
           <div className="h-head">
             <div>
               <Eyebrow>How we work</Eyebrow>
-              <h2 id="process-heading">A clear process, from first call to launch.</h2>
+              <h2 id="process-heading">From your first brief to a site you can manage.</h2>
             </div>
           </div>
           <ol className="h-steps">
@@ -329,12 +183,11 @@ export default function Home() {
         </div>
       </section>
 
-      {/* ── 8. FAQ + LATEST ─────────────────────────────────── */}
       <section className="h-section h-tint" aria-labelledby="faq-heading">
         <div className="h-wrap h-faq">
           <div className="h-faq-intro">
             <Eyebrow>Questions</Eyebrow>
-            <h2 id="faq-heading">Good questions, clear answers.</h2>
+            <h2 id="faq-heading">Before we start</h2>
             <p>The questions we hear most before a project starts. Something else in mind? Ask us directly.</p>
 
             <div className="h-help">
@@ -373,7 +226,7 @@ export default function Home() {
             <div className="h-head">
               <div>
                 <Eyebrow>From the journal</Eyebrow>
-                <h2 className="h-h2-sm">Practical advice for planning your website.</h2>
+                <h2 className="h-h2-sm">Guides for your website and CRM</h2>
               </div>
               <p className="h-head-aside"><Link href="/blog" className="h-link">All articles <Arrow diagonal /></Link></p>
             </div>
@@ -390,18 +243,17 @@ export default function Home() {
         )}
       </section>
 
-      {/* ── 9. ENQUIRY ─────────────────────────────────────── */}
       <section className="h-enquire-wrap" id="enquire" aria-labelledby="enquire-heading">
         <div className="h-wrap">
           <div className="h-enquire">
             <div className="h-enquire-copy">
               <Eyebrow light>Start a project</Eyebrow>
-              <h2 id="enquire-heading">Tell us what you need. Get an itemised quote.</h2>
-              <p>{site.pricing.label}. A person reads every message, and you’ll know the price before any work starts.</p>
+              <h2 id="enquire-heading">What should your website do better?</h2>
+              <p>Tell us what your customer needs to do and where they get stuck. We’ll reply with questions and prepare a private proposal.</p>
               <ol className="h-next">
-                <li><span aria-hidden="true">1</span><div><strong>We read it properly</strong>A person reads your message, not an auto-responder.</div></li>
+                <li><span aria-hidden="true">1</span><div><strong>A personal review</strong>A member of our team reviews your goals and current setup.</div></li>
                 <li><span aria-hidden="true">2</span><div><strong>You get questions first</strong>A short reply with two or three questions about your project.</div></li>
-                <li><span aria-hidden="true">3</span><div><strong>Then an itemised quote</strong>Scope and price in writing. No pressure either way.</div></li>
+                <li><span aria-hidden="true">3</span><div><strong>Then an itemised quote</strong>The scope, timeline and quote are yours to review.</div></li>
               </ol>
               <p className="h-enquire-alt">Prefer email? <a href={`mailto:${site.email}`}>{site.email}</a></p>
             </div>

@@ -4,6 +4,18 @@ import { locales, getLocale, localeCodes, hreflangFor } from '@/lib/locales';
 import { site } from '@/lib/site';
 import { clampTitle, clampDescription, openGraph, twitterCard } from '@/lib/meta';
 
+const englishDestinations = {
+  es: 'El formulario de contacto y las páginas de servicios están en inglés.',
+  fr: 'Le formulaire de contact et les pages de services sont en anglais.',
+  de: 'Das Kontaktformular und die Leistungsseiten sind auf Englisch.',
+  ar: 'نموذج التواصل وصفحات الخدمات باللغة الإنجليزية.',
+};
+
+// Ordered like the translated labels in lib/locales.js.
+const servicePaths = ['custom-website-design', 'landing-pages', 'ghl-funnels', 'ghl-crm-setup',
+  'automations', 'wordpress-website-design', 'woocommerce-development', 'seo-optimization',
+  'ui-ux-design', 'graphic-design', 'maintenance-support'];
+
 export function generateStaticParams() {
   return localeCodes.map((locale) => ({ locale }));
 }
@@ -69,7 +81,10 @@ export default function LocalePage({ params }) {
           <div className="eyebrow"><span className="pulse" />{l.name}</div>
           <h1 style={{ marginInline: 'auto' }}>{l.heading}</h1>
           <p className="lede" style={{ marginInline: 'auto' }}>{l.lede}</p>
-          <div style={{ marginTop: 26 }}>
+          <p className="locale-note" style={{ marginTop: 22, color: 'var(--ink)' }}>
+            {englishDestinations[l.code]} <a href={'mailto:' + site.email} style={{ textDecoration: 'underline' }} dir="ltr">{site.email}</a>
+          </p>
+          <div style={{ marginTop: 18 }}>
             <Link href="/contact" className="btn btn-p">
               <span>{l.cta}</span>
             </Link>
@@ -97,8 +112,12 @@ export default function LocalePage({ params }) {
             <p>{l.extra[1]}</p>
           </div>
           <div className="locale-services">
-            <span>{l.servicesLabel}</span>
-            {l.services.map((sv) => <em key={sv}>{sv}</em>)}
+            <span style={{ color: '#CEDDD3' }}>{l.servicesLabel}</span>
+            {l.services.map((sv, index) => (
+              <Link key={sv} href={'/services/' + servicePaths[index]} hrefLang="en" style={{ display: 'inline-flex' }}>
+                <em>{sv} <span aria-hidden="true">↗</span></em>
+              </Link>
+            ))}
           </div>
         </div>
       </section>

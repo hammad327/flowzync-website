@@ -1,5 +1,6 @@
 'use client';
-import { useEffect, useRef, useState } from 'react';
+import { useEffect, useRef } from 'react';
+import { useEnquiry, ChallengeField } from '@/components/EnquiryTools';
 import Link from 'next/link';
 
 // A short enquiry form for the homepage, so a first-time visitor can
@@ -20,49 +21,21 @@ const needs = [
 ];
 
 export default function HomeEnquiry({ email }) {
-  const [sent, setSent] = useState(false);
-  const [busy, setBusy] = useState(false);
-  const [err, setErr] = useState('');
-  const [captcha, setCaptcha] = useState(null);
-  const [answer, setAnswer] = useState('');
-  const startedAt = useRef(Date.now());
+  const { sent, setSent, busy, err, invalid, submit, check } = useEnquiry('/', email);
 
-  const loadCaptcha = () =>
-    fetch('/api/challenge')
-      .then((r) => r.json())
-      .then(setCaptcha)
-      .catch(() => setCaptcha(null));
-
-  useEffect(() => { loadCaptcha(); startedAt.current = Date.now(); }, []);
-
-  const submit = async (e) => {
-    e.preventDefault();
-    const f = e.target;
-    if (!f.name.value.trim() || !f.email.value.trim()) { setErr('field'); return; }
-    setBusy(true);
-    setErr('');
-    try {
-      const res = await fetch('/api/leads', {
-        method: 'POST',
-        headers: { 'Content-Type': 'application/json' },
-        body: JSON.stringify({
-          name: f.name.value, email: f.email.value,
-          service: f.service.value, message: f.msg.value,
-          source: 'form', sourcePage: '/',
-          captchaToken: captcha?.token, captchaAnswer: answer,
-          website: f.website?.value || '',
-          startedAt: startedAt.current,
-        }),
-      });
-      const data = await res.json();
-      if (data.ok) { setSent(true); f.reset(); setAnswer(''); }
-      else { setErr(data.error || `Something went wrong. Please email ${email}.`); setAnswer(''); loadCaptcha(); }
-    } catch {
-      setErr(`Could not send that. Please try again, or email ${email}.`);
-    } finally {
-      setBusy(false);
+  const service = useRef(null);
+  const edited = useRef(false);
+  useEffect(() => {
+    if (sent) return;
+    edited.current = false;
+    function choose(event) {
+      if (!edited.current && service.current && needs.includes(event.detail)) {
+        service.current.value = event.detail;
+      }
     }
-  };
+    window.addEventListener('flowzync-service', choose);
+    return () => window.removeEventListener('flowzync-service', choose);
+  }, [sent]);
 
   if (sent) {
     return (
@@ -72,52 +45,45 @@ export default function HomeEnquiry({ email }) {
         </span>
         <h3>Thanks, that’s with us.</h3>
         <p>A person reads every enquiry. We’ll reply to the email you gave us with a few questions and a clear next step.</p>
-        <button type="button" className="h-btn h-btn-ghost-dark" onClick={() => { setSent(false); loadCaptcha(); startedAt.current = Date.now(); }}>
+        <button type="button" className="h-btn h-btn-ghost-dark" onClick={() => { setSent(false); }}>
           Send another message
         </button>
       </div>
     );
   }
 
-  const invalid = err === 'field' || undefined;
   return (
     <form className="h-form" onSubmit={submit} noValidate aria-labelledby="enquire-form-title">
       <h3 id="enquire-form-title">Request your free quote</h3>
       <div className="h-form-row">
         <div className="h-field">
           <label htmlFor="he-name">Your name</label>
-          <input id="he-name" name="name" type="text" required autoComplete="name" aria-invalid={invalid} aria-describedby={err ? 'he-error' : undefined} />
+          <input id="he-name" name="name" type="text" required autoComplete="name" maxLength={120} aria-invalid={invalid === "name" || undefined} aria-describedby={invalid === "name" ? "he-error" : undefined} />
         </div>
         <div className="h-field">
           <label htmlFor="he-email">Email</label>
-          <input id="he-email" name="email" type="email" required autoComplete="email" inputMode="email" aria-invalid={invalid} aria-describedby={err ? 'he-error' : undefined} />
+          <input id="he-email" name="email" type="email" required autoComplete="email" inputMode="email" maxLength={160} aria-invalid={invalid === "email" || undefined} aria-describedby={invalid === "email" ? "he-error" : undefined} />
         </div>
       </div>
       <div className="h-field">
         <label htmlFor="he-service">What do you need?</label>
-        <select id="he-service" name="service" defaultValue="A new website">
+        <select id="he-service" name="service" ref={service} onChange={() => { edited.current = true; }} defaultValue="Not sure yet">
           {needs.map((n) => <option key={n}>{n}</option>)}
         </select>
       </div>
       <div className="h-field">
         <label htmlFor="he-msg">Tell us a little about it <span>(optional)</span></label>
-        <textarea id="he-msg" name="msg" rows={3} placeholder="Your business, what you have now, and what you want it to do." />
+        <textarea id="he-msg" name="msg" maxLength={4000} rows={3} placeholder="Your business, what you have now, and what you want it to do." />
       </div>
       <input type="text" name="website" tabIndex={-1} autoComplete="off" aria-hidden="true" className="hp-field" defaultValue="" />
-      <div className="h-field h-captcha">
-        <label htmlFor="he-captcha">
-          {captcha ? captcha.question : 'Loading spam check…'}
-          <span>Quick check that you’re human</span>
-        </label>
-        <input id="he-captcha" name="captcha" inputMode="numeric" autoComplete="off" value={answer} onChange={(e) => setAnswer(e.target.value)} required />
-      </div>
-      <button type="submit" className="h-btn h-btn-primary h-form-submit" disabled={busy}>
+      <ChallengeField className="h-field h-captcha" id="he-captcha" check={check} email={email} invalid={invalid === "captcha"} errorId="he-error" />
+      <button type="submit" className="h-btn h-btn-primary h-form-submit" disabled={busy || !check.captcha}>
         {busy ? 'Sending…' : 'Send enquiry'}
         <svg width="18" height="18" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M5 12h14m-6-6 6 6-6 6" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round" /></svg>
       </button>
       {err && (
         <p id="he-error" role="alert" className="h-form-error">
-          {err === 'field' ? 'Please add your name and email so we can reply.' : err}
+          {err}
         </p>
       )}
       <p className="h-form-note">

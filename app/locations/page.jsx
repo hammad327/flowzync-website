@@ -60,11 +60,16 @@ export default function LocationsPage() {
 
       <section className="sec-tint">
         <div className="wrap">
+          <nav aria-label="Jump to country" className="ind-mini" style={{ marginBottom: 42 }}>
+            {locationsByCountry.map(({ code, name }) => (
+              <a className="ind-minicard" key={code} href={'#market-' + code}><b>{name}</b></a>
+            ))}
+          </nav>
           {/* One block per country, generated from lib/locations.js.
               Adding a country there is all it takes to have it appear
               here — nothing on this page is hardcoded to US and UK. */}
           {locationsByCountry.map((group, gi) => (
-            <div key={group.code}>
+            <div id={'market-' + group.code} key={group.code} style={{ scrollMarginTop: 100 }}>
               <div className="sec-head rv" style={gi > 0 ? { marginTop: 64 } : undefined}>
                 <div className="eyebrow"><span className="pulse" />{group.name}</div>
                 <h2>Web design across <span className="grad-txt">{group.name}</span></h2>

@@ -9,7 +9,7 @@ cover: "/images/blog/merchant-center-price-mismatch.jpg"
 tags: ["Merchant Center price mismatch", "WooCommerce"]
 ---
 
-The feed says £35, the product page opens at £45, and the item turns £35 only after someone chooses olive green. That difference gives you somewhere to start.
+The feed lists a discounted olive green variant, but the product page opens on a full-price black variant. That difference gives you somewhere to start.
 
 ## Inspect one rejected item
 

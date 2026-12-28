@@ -125,7 +125,7 @@ export default function ProjectPage({ params }) {
           <div className="proj-layout">
             <figure className="proj-shot">
               <div className="pf-chrome"><i /><i /><i /><span>{p.site?.includes('.example') ? 'Project preview' : p.site}</span></div>
-              <div className="proj-shot-scroll">
+              <div className="proj-shot-scroll" role="region" tabIndex={0} aria-label={p.title + " scrollable preview"} style={{ outlineOffset: -4 }}>
                 <Image
                   src={p.img}
                   alt={`${p.title} — full page design`}
@@ -135,7 +135,9 @@ export default function ProjectPage({ params }) {
                 />
               </div>
               <figcaption className="proj-shot-cap">
-                The delivered design, full length — scroll inside the frame
+                <a href={p.img} target="_blank" rel="noopener noreferrer" style={{ textDecoration: 'underline', fontSize: 14, color: 'var(--primary-deep)', display: 'inline-block', paddingBlock: 6 }}>
+                  Open full-size design in a new tab ↗
+                </a>
               </figcaption>
             </figure>
             <div className="proj-copy">

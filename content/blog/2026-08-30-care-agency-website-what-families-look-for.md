@@ -2,7 +2,7 @@
 seoTitle: "What Families Need From a Care Agency Website | Flowzync"
 title: "What Families Actually Look For on a Care Agency Website"
 description: "The person reading a care website is usually an adult child comparing providers late at night. Here are the four things she looks for, and how to show them."
-updated: "2026-10-27"
+updated: '2026-12-28'
 date: "2026-08-30"
 author: "Zara Malik"
 category: "Care"
@@ -26,7 +26,7 @@ In roughly this order:
 
 **Do you cover where mum lives?** If she cannot establish this in about ten seconds, she closes the tab. Coverage area belongs near the top of the homepage, in plain words, not on a contact page three clicks in.
 
-**What does it cost?** She has no idea whether this is £20 an hour or £40, and she is trying to work out whether the conversation is even worth having. A range with a clear list of what is included answers it. "Contact us for a personalised quote" does not, and it is the most common reason someone moves to the next tab.
+**What does it cost?** She has no idea what an hourly visit includes, and she is trying to work out whether the conversation is even worth having. A range with a clear list of what is included answers it. "Contact us for a personalised quote" does not, and it is the most common reason someone moves to the next tab.
 
 **Can I trust these people with my mother?** This is the real question and it is the one most sites answer worst. It is answered by a named registered manager with a photograph and a background, by staff who are described as people rather than as "our dedicated team", and by an inspection rating shown openly.
 

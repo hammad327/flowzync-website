@@ -1,7 +1,7 @@
 ---
 title: "Does My Business Actually Need a Blog? An Honest Answer"
 description: "For a lot of businesses, no — and a neglected blog is worse than none. Here's how to tell which category you're in before you commit."
-updated: "2026-10-27"
+updated: '2026-12-28'
 date: "2026-06-02"
 author: "Zara Malik"
 category: "SEO"
@@ -21,7 +21,7 @@ If either answer is no, spend the effort somewhere else. A blog whose last post 
 
 ## When a blog genuinely earns its place
 
-**When people research before buying.** Anything expensive, anything technical, anything where the customer needs to understand options before choosing. Someone spending £8,000 on a bathroom reads for weeks first. Someone buying a sandwich does not.
+**When people research before buying.** Anything expensive, anything technical, anything where the customer needs to understand options before choosing. Someone renovating a bathroom reads for weeks first. Someone buying a sandwich does not.
 
 **When you can answer questions nobody else answers properly.** The best-performing posts are almost always the ones where you explain something the industry prefers to keep vague — real costs, what actually goes wrong, how to tell a good supplier from a bad one. It feels risky. It works because it is the thing people are actually searching for.
 

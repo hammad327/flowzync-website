@@ -4,7 +4,7 @@ import Link from 'next/link';
 import { notFound } from 'next/navigation';
 import FAQ from '@/components/FAQ';
 import CTABand from '@/components/CTABand';
-import { locations, getLocation } from '@/lib/locations';
+import { COUNTRY_NAMES, locations, getLocation } from '@/lib/locations';
 import { getService } from '@/lib/services';
 import { industries } from '@/lib/industries';
 import { projects } from '@/lib/projects';
@@ -39,25 +39,20 @@ export default function LocationPage({ params }) {
   // Default project when a city has no `showcase`: a store if the page is
   // about e-commerce, otherwise work from the same country where we have it.
   // It used to fall back to one US HVAC site on 25 of 39 city pages,
-  // London and Dubai included. The card says "Selected Flowzync work" and
+  // London and Dubai included. The card says "Portfolio example · {project.badge}" and
   // makes no claim that the project is in that city.
   const byCountry = { US: '5-star-quality-hvac', UK: 'crown-build-constructions' };
   const portfolio = l.showcase || (l.related.includes('woocommerce-development') ? 'roller-shutters-online' : byCountry[l.country] || 'nf-living');
   const project = projects.find((item) => item.slug === portfolio);
   const related = (l.related || []).map(getService).filter(Boolean);
 
-  // At least eight onward city links, same country first. The top-up
-  // walks the list starting from this city's own position rather than
-  // from the beginning, so the extra links are spread across every
-  // location instead of all pointing at the same first few.
-  const sameCountry = locations.filter((o) => o.slug !== l.slug && o.country === l.country);
+  // Start after this city to distribute links even in the largest markets.
   const start = locations.findIndex((o) => o.slug === l.slug);
   const rotated = locations.slice(start + 1).concat(locations.slice(0, start));
-  const nearby = [...sameCountry];
-  for (const o of rotated) {
-    if (nearby.length >= 8) break;
-    if (!nearby.some((x) => x.slug === o.slug)) nearby.push(o);
-  }
+  const nearby = [
+    ...rotated.filter((o) => o.country === l.country),
+    ...rotated.filter((o) => o.country !== l.country),
+  ].slice(0, 8);
 
   const schema = [
     {
@@ -113,7 +108,7 @@ export default function LocationPage({ params }) {
             </div>
             {project && <Link href={`/portfolio/${project.slug}`} className={styles.showcase}>
               <Image src={project.img} alt="" width={840} height={520} sizes="(max-width: 760px) 100vw, 45vw" priority />
-              <div><small>Selected Flowzync work</small><strong>{project.title}</strong><span>See the project →</span></div>
+              <div><small>Selected Flowzync work</small><strong>{project.title}</strong><span>Explore the design →</span></div>
             </Link>}
           </div>
         </div>
@@ -141,6 +136,10 @@ export default function LocationPage({ params }) {
       <section className={styles.process}>
         <div className="wrap">
           <h2>From brief to launch</h2>
+          <p style={{ maxWidth: '70ch', marginBottom: 24 }}>
+            We work remotely. Tell us your preferred review times in {l.city} and who will approve changes.
+            We agree meeting times and feedback deadlines before the build. Portfolio examples illustrate the work, wherever the client is based.
+          </p>
           <div className={styles.steps}>
             <div><h3>Agree the scope</h3><p>We map your pages, integrations and priorities before quoting.</p></div>
             <div><h3>Review the design</h3><p>See the pages before development and give feedback in shared reviews.</p></div>
@@ -196,7 +195,7 @@ export default function LocationPage({ params }) {
         <div className="wrap">
           <div className="sec-head center rv">
             <div className="eyebrow"><span className="pulse" />FAQ</div>
-            <h2>{l.city} clients <span className="grad-txt">ask us this</span></h2>
+            <h2>Web design questions <span className="grad-txt">for {l.city}</span></h2>
           </div>
           <FAQ items={l.faqs} />
         </div>
@@ -206,17 +205,13 @@ export default function LocationPage({ params }) {
         <div className="wrap">
           <div className="sec-head rv">
             <div className="eyebrow"><span className="pulse" />Elsewhere</div>
-            <h2>We also work <span className="grad-txt">with these cities</span></h2>
+            <h2>Explore other <span className="grad-txt">markets we serve</span></h2>
           </div>
           <div className="ind-mini">
-            {/* Same country first, then topped up from elsewhere. Cities
-                that are the only one in their country — Dubai, Cape Town,
-                Christchurch — otherwise ended up with a single internal
-                link and sat in "Discovered – currently not indexed". */}
-            {nearby.slice(0, 8).map((o) => (
+            {nearby.map((o) => (
               <Link href={`/locations/${o.slug}`} key={o.slug} className="ind-minicard rv">
                 <b>{o.city}</b>
-                <span>{o.region}</span>
+                <span>{o.region} · {COUNTRY_NAMES[o.country] || o.country}</span>
               </Link>
             ))}
           </div>

@@ -154,34 +154,30 @@ export default function AboutPage() {
         </div>
       </section>
 
-      {/* WHY CLIENTS CHOOSE US */}
       <section className="sec-tint">
         <div className="wrap">
           <div className="sec-head center rv">
-            <div className="eyebrow"><span className="pulse" />The difference</div>
-            <h2>Why clients <span className="grad-txt">choose us</span></h2>
+            <div className="eyebrow"><span className="pulse" />Working together</div>
+            <h2>What we agree <span className="grad-txt">before launch</span></h2>
+            <p>Start by identifying the person who reviews each stage. Meet <Link href="/about/team" style={{ textDecoration: 'underline' }}>the team behind Flowzync</Link>.</p>
           </div>
           <div className="vs-grid">
-            <div className="vs-col vs-them rv rv-l">
-              <h3>Typical agency</h3>
+            <div className="vs-col rv rv-l" style={{ background: 'white', border: '1px solid var(--border)' }}>
+              <h3>Example scope for a service website</h3>
               <ul>
-                <li>Recycled templates with your logo swapped in</li>
-                <li>Junior staff learning on your project</li>
-                <li>Automation &quot;available as an add-on later&quot;</li>
-                <li>SEO means installing a plugin</li>
-                <li>Long silences between updates</li>
-                <li>Launch, invoice, disappear</li>
+                <li>Map the homepage, service pages and quote form.</li>
+                <li>Decide who supplies photos, draft copy and final approvals.</li>
+                <li>Agree review dates for the first design and the working site.</li>
+                <li>Identify the inbox or CRM owner for each enquiry.</li>
               </ul>
             </div>
-            <div className="vs-col vs-us rv rv-r" data-tilt>
-              <h3><LogoMark variant="white" size={26} /> Flowzync</h3>
+            <div className="vs-col vs-us rv rv-r">
+              <h3><LogoMark variant="white" size={26} /> Handover checklist</h3>
               <ul>
-                <li>Every design crafted from a blank canvas</li>
-                <li>Senior-only team — you work with the builders</li>
-                <li>Automation designed in from day one</li>
-                <li>SEO architecture built into every page</li>
-                <li>Weekly updates you can actually read</li>
-                <li>Care plans and a team one message away</li>
+                <li>Review the site on a phone and a desktop.</li>
+                <li>Confirm where a test enquiry arrives and who replies.</li>
+                <li>Walk through editing a page and updating contact details.</li>
+                <li>Confirm account access, support scope and the route for questions.</li>
               </ul>
             </div>
           </div>

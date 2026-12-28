@@ -1,7 +1,7 @@
 ---
 title: "WooCommerce vs Shopify: Which Is Cheaper for a Small Store?"
 description: "Compare WooCommerce and Shopify costs using platform fees, payment processing, maintenance and an explicit three-year example."
-updated: "2026-10-27"
+updated: '2026-12-28'
 date: "2026-01-28"
 author: "Zara Malik"
 category: "E-commerce"
@@ -43,15 +43,9 @@ Use the same expected orders, average order value and product catalogue for both
 
 ## A worked example with explicit assumptions
 
-Suppose a hypothetical store processes £12,000 per month in 300 orders. Assume a processor charges 2% plus £0.25 per order. The monthly processing cost would be:
+Take a shop processing 300 orders a month. Ask both providers for the fixed portion of each transaction fee, the percentage applied to sales and any additional platform charge. Calculate the processing line by adding 300 fixed fees to the percentage applied to that month’s sales.
 
-**£12,000 × 0.02 + 300 × £0.25 = £315.**
-
-That is an illustrative rate, not the current offer from either platform. If it applied on both, processing would cost £11,340 over 36 months on each. Doubling revenue while also doubling orders would double that processing cost on both.
-
-Now suppose Option A has £100 per month in platform and apps plus a £3,000 build. Option B has £140 per month in hosting, extensions and maintenance plus a £5,000 build. Over 36 months, excluding the identical processing assumption, A costs £6,600 and B costs £10,040.
-
-If A additionally incurred a 1% third-party platform fee on all £12,000 of monthly sales, that would add £4,320 over 36 months. The answer would change. These invented assumptions demonstrate the calculation; your contracted rates decide the real answer.
+For each option, add the initial build to 36 months of hosting, platform subscriptions, apps, maintenance and processing. Convert annual renewals separately and check which items are already bundled. Then rerun the comparison with the same revenue split across 600 smaller orders. The percentage portion stays the same while the fixed fees double. A service with lower fixed fees may now be a better fit.
 
 ## Choose on operations as well as price
 

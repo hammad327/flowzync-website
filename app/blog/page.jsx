@@ -10,17 +10,17 @@ import { site } from '@/lib/site';
 import { clampTitle, clampDescription, openGraph, twitterCard } from '@/lib/meta';
 export const metadata = {
   title: 'Blog — Web Design, Funnels & Automation Insights',
-  description: clampDescription('Practical articles from the Flowzync team on web design, GoHighLevel funnels, WordPress, Shopify, SEO and automation. New posts published regularly.'),
+  description: clampDescription('Practical articles from the Flowzync team on web design, GoHighLevel funnels, WordPress, WooCommerce, SEO and automation. New posts published regularly.'),
   alternates: {
     canonical: `${site.url}/blog`
   },
   twitter: twitterCard({
     title: 'Blog — Web Design, Funnels & Automation Insights',
-    description: 'Practical articles from the Flowzync team on web design, GoHighLevel funnels, WordPress, Shopify, SEO and automation. New posts published regularly.'
+    description: 'Practical articles from the Flowzync team on web design, GoHighLevel funnels, WordPress, WooCommerce, SEO and automation. New posts published regularly.'
   }),
   openGraph: openGraph({
     title: 'Blog — Web Design, Funnels & Automation Insights',
-    description: 'Practical articles from the Flowzync team on web design, GoHighLevel funnels, WordPress, Shopify, SEO and automation. New posts published regularly.',
+    description: 'Practical articles from the Flowzync team on web design, GoHighLevel funnels, WordPress, WooCommerce, SEO and automation. New posts published regularly.',
     url: '/blog'
   })
 };
@@ -47,8 +47,8 @@ export default function BlogPage() {
       headline: p.title,
       description: p.description,
       url: `${site.url}/blog/${p.slug}`,
-      datePublished: p.date,
-      dateModified: p.updated || p.date,
+      datePublished: p.publishAt ? new Date(p.publishAt).toISOString() : p.date,
+      dateModified: p.publishAt && p.updated === p.date ? new Date(p.publishAt).toISOString() : p.updated || p.date,
       author: {
         '@id': `${site.url}/#organization`
       }
@@ -71,11 +71,11 @@ export default function BlogPage() {
           <div className="eyebrow"><span className="pulse" />Blog</div>
           <h1 style={{
           margin: '0 auto 18px'
-        }}>Ideas worth <span className="grad-txt">building on</span></h1>
+        }}>Website and automation <span className="grad-txt">guides</span></h1>
           <p className="lede" style={{
           margin: '0 auto'
         }}>
-            Practical thinking on design, funnels, automation and SEO — written by the people who build them daily.
+            Find a walkthrough for your next WordPress update, store checkout test, GoHighLevel workflow or SEO review.
           </p>
         </div>
       </div>
@@ -88,16 +88,16 @@ export default function BlogPage() {
             <div className="eyebrow"><span className="pulse" />Latest articles</div>
             <h2>Straight answers on <span className="grad-txt">websites, funnels and search</span></h2>
             <p>
-              One question per article, answered in the first two sentences. Where the
-              honest answer is that you do not need the thing, we say that instead.
+              Choose a topic to narrow the guides, or browse the latest articles below.
             </p>
           </div>
           {posts.length === 0 ? <p style={{
           textAlign: 'center',
           color: 'var(--muted)'
         }}>
-              No posts yet — drop a .md file into <code>content/blog/</code> to publish your first article.
-            </p> : <BlogGrid posts={posts} />}
+              Our next guide is in progress.
+            </p> : <BlogGrid posts={posts.map(({ slug, title, category, description, date, photo, cover, readTime }) =>
+              ({ slug, title, category, description, date, photo, cover, readTime }))} />}
         </div>
       </section>
 
@@ -122,7 +122,7 @@ export default function BlogPage() {
 
       <section className="sec-soft">
         <div className="wrap">
-          <CTABand title="Reading is good. Building is better." text="If an article sparked an idea for your own website or funnel, let's talk it through — the first call is free." />
+          <CTABand title="Need help with a project?" text="Share the guide you read and the task you want your customers to complete." />
         </div>
       </section>
     </>;
