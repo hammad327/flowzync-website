@@ -58,12 +58,15 @@ export default function PortfolioGrid({ limit }) {
   return (
     <>
       {!limit && (
-        <div className="pf-filters">
+        <div className="pf-filters" role="group" aria-label="Project category" style={{ marginBottom: 14 }}>
           {FILTERS.map(([k, label]) => (
-            <button key={k} className={f === k ? 'on' : ''} onClick={() => setF(k)}>{label}</button>
+            <button type="button" key={k} aria-pressed={f === k} className={f === k ? 'on' : ''} onClick={() => setF(k)}>{label}</button>
           ))}
         </div>
       )}
+      {!limit && <p role="status" style={{ textAlign: 'center', marginBottom: 24 }}>
+        {list.length} {list.length === 1 ? 'project' : 'projects'} · {FILTERS.find(([key]) => key === f)?.[1]}
+      </p>}
       <div className="pf-grid" ref={gridRef}>
         {list.map((p, i) => (
           // The inline --pf-dur is the server-rendered estimate, computed

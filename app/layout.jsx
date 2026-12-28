@@ -95,7 +95,7 @@ const orgSchema = {
           email: site.email,
           telephone: site.business.phone,
           image: `${site.url}${images.og}`,
-          priceRange: site.business.priceRange,
+
           openingHours: site.business.hours,
           address: {
             '@type': 'PostalAddress',

@@ -1,0 +1,15 @@
+.fz-preferences{position:fixed;bottom:12px;left:12px;z-index:960;color:#102f2d;background:white;box-shadow:0 4px 24px #102f2d22;border:1px solid #cad9d4;border-radius:12px;font-size:14px;line-height:1.4;font-weight:500;max-width:min(420px,calc(100% - 116px))}
+.fz-preferences>div:first-child{padding:10px 12px 0;font-size:14px}
+.fz-preferences a{color:#065e59;text-decoration:underline}
+.fz-choices{display:flex;gap:8px;padding:10px}
+.fz-preferences button{border:1px solid #627c74;background:#fff;color:#085f58;min-height:42px;flex:1;font-size:13px;padding:6px 10px;border-radius:8px;font-weight:700;cursor:pointer}
+.fz-preferences button:hover{background:#e3f0e8}
+.fz-preferences button:focus-visible{outline:3px solid #087268;outline-offset:2px}
+.menu-open .fz-preferences,body:has(#zync-chat.open) .fz-preferences,body:has(main :is(input,select,textarea):focus) .fz-preferences{display:none}
+@media(max-width:650px){
+  .fz-preferences{left:8px;bottom:10px;max-width:calc(100% - 105px)}
+  .fz-preferences>div:first-child{font-size:13px;line-height:1.35;padding:8px 8px 0}
+  .fz-choices{padding:7px;gap:5px}
+  .fz-choices button{padding:4px;min-width:0}
+}
+@media(max-height:540px){.fz-preferences{max-height:32dvh;overflow:auto}}

@@ -8,6 +8,40 @@ import CTABand from '@/components/CTABand';
 import FAQ from '@/components/FAQ';
 import { getPost, getRelatedPosts } from '@/lib/posts';
 import { site } from '@/lib/site';
+import { servicePosts } from '@/lib/related';
+import { getService } from '@/lib/services';
+
+// A guide can belong to several topics. Choose one useful next step.
+const topicOverrides = {
+  'google-business-profile-not-showing-in-maps': 'seo-optimization',
+  'google-business-profile-optimization-checklist': 'seo-optimization',
+  'how-care-agencies-get-found-on-google': 'seo-optimization',
+  'does-my-business-need-a-blog': 'wordpress-website-design',
+  'carer-recruitment-website-fill-shifts': 'ghl-funnels-for-care-agencies',
+  'gohighlevel-stop-follow-up-after-booking': 'automations',
+  'gohighlevel-lead-assignment-no-owner': 'ghl-crm-setup',
+  'gohighlevel-duplicate-contacts-form-routing': 'ghl-crm-setup',
+  'mobile-service-page-first-screen': 'landing-pages',
+  'wordpress-form-thank-you-page': 'wordpress-website-design',
+  'home-services-website-quote-form': 'custom-website-design',
+  'woocommerce-staging-live-orders': 'woocommerce-development',
+  'merchant-center-price-mismatch': 'woocommerce-development',
+  'ai-search-service-page-comparison-questions': 'seo-optimization',
+};
+
+const projectExamples = {
+  'woocommerce-development': ['roller-shutters-online', 'a made-to-measure shop'],
+  'wordpress-website-design': ['crown-build-constructions', 'a WordPress site for multiple trades'],
+  'ghl-funnels': ['business-coach-funnel', 'a coaching funnel with calendar booking'],
+  'automations': ['bludo-lead-follow-up-automation', 'a lead follow-up workflow'],
+  'custom-website-design': ['5-star-quality-hvac', 'a service website for urgent calls'],
+};
+
+function guideTitle(post) {
+  return post.slug === 'gohighlevel-for-care-agencies'
+    ? 'Is GoHighLevel Right for Your Care Agency? | Flowzync'
+    : clampTitle(post.seoTitle);
+}
 import { images } from '@/lib/images';
 import { clampTitle, clampDescription, openGraph, twitterCard } from '@/lib/meta';
 // The image Google's article rich results and every social card want:
@@ -28,7 +62,7 @@ export function generateMetadata({
   if (!p) return {};
   return {
     title: {
-      absolute: clampTitle(p.seoTitle)
+      absolute: guideTitle(p)
     },
     description: clampDescription(p.description),
     alternates: {
@@ -39,7 +73,7 @@ export function generateMetadata({
     // the OG image, exactly as the Article schema below does.
     openGraph: openGraph({
       type: 'article',
-      title: clampTitle(p.seoTitle),
+      title: guideTitle(p),
       description: p.description,
       url: `${site.url}/blog/${p.slug}`,
       image: articleImage(p),
@@ -47,7 +81,7 @@ export function generateMetadata({
       modifiedTime: p.updated || p.date
     }),
     twitter: twitterCard({
-      title: clampTitle(p.seoTitle),
+      title: guideTitle(p),
       description: p.description,
       image: articleImage(p)
     })
@@ -69,7 +103,7 @@ export default function BlogPost({
     // OG image rather than publishing an ineligible one.
     image: articleImage(p),
     datePublished: p.publishAt ? new Date(p.publishAt).toISOString() : p.date,
-    dateModified: p.updated || p.date,
+    dateModified: p.publishAt && p.updated === p.date ? new Date(p.publishAt).toISOString() : p.updated || p.date,
     inLanguage: 'en',
     wordCount: p.wordCount,
     ...(p.tags.length ? {
@@ -133,6 +167,12 @@ export default function BlogPost({
 
   // Same-category posts first — a more useful link than 'most recent'.
   const others = getRelatedPosts(p.slug, 3);
+  const serviceSlug = topicOverrides[p.slug] ||
+    Object.keys(servicePosts).find((slug) => servicePosts[slug].includes(p.slug));
+  const service = getService(serviceSlug);
+  const example = projectExamples[serviceSlug];
+  const needsServiceLink = service && !p.html.includes('/services/' + service.slug);
+  const careGuide = ['should-home-care-agencies-publish-prices', 'care-agency-website-cqc-requirements', 'care-agency-website-what-families-look-for'].includes(p.slug);
   return <>
       <script type="application/ld+json" dangerouslySetInnerHTML={{
       __html: JSON.stringify(schema).replace(/</g, '\\u003c')
@@ -185,6 +225,18 @@ export default function BlogPost({
           __html: p.html
         }} />
 
+          {careGuide ? (
+            <aside className="prose" style={{ marginTop: 30 }}>
+              <p>Planning your pages for families? Review our <Link href="/industries/care-homes-and-home-care">care provider website guidance</Link> and <Link href="/services/custom-website-design">custom website design service</Link>.</p>
+            </aside>
+          ) : needsServiceLink && (
+            <aside className="prose" style={{ marginTop: 30 }}>
+              <p>Need help implementing this? Explore <Link href={'/services/' + service.slug}>{service.title}</Link>
+                {example && <> or see how we built <Link href={'/portfolio/' + example[0]}>{example[1]}</Link></>}.
+              </p>
+            </aside>
+          )}
+
           {p.faqs.length > 0 && <div className="post-faqs">
               <h2>Frequently asked</h2>
               <FAQ items={p.faqs} />
@@ -222,7 +274,7 @@ export default function BlogPost({
       paddingTop: 0
     }}>
         <div className="wrap">
-          <CTABand title="Want this done for your business?" text="Everything we write about, we build daily. Book a free call and let's apply it to your project." />
+          <CTABand title="What would you like to improve?" text="Tell us what you tried, where you got stuck and how the finished experience should work." cta="Ask about your project" />
         </div>
       </section>
     </>;

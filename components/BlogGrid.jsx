@@ -1,13 +1,25 @@
-// Blog index. Posts are rendered on the server, newest first — no
-// categories, no filtering. One list, and you publish into it.
+'use client';
+
+import { useState } from 'react';
 import Link from 'next/link';
 import BlogCover from '@/components/BlogCover';
 
 export default function BlogGrid({ posts }) {
-  const shown = posts;
+  const [topic, setTopic] = useState('');
+  const categories = [...new Set(posts.map((p) => p.category))].sort();
+  const shown = topic ? posts.filter((p) => p.category === topic) : posts;
 
   return (
     <>
+      <div style={{ display: 'flex', alignItems: 'center', flexWrap: 'wrap', gap: 16, marginBottom: 26 }}>
+        <label htmlFor="article-topic"><strong>Filter by topic</strong></label>
+        <select id="article-topic" value={topic} onChange={(e) => setTopic(e.target.value)}
+          style={{ font: 'inherit', color: 'var(--ink)', maxWidth: '100%', padding: '10px 16px', border: '1px solid #617971', borderRadius: 8 }}>
+          <option value="">All topics</option>
+          {categories.map((category) => <option key={category} value={category}>{category}</option>)}
+        </select>
+        <span role="status">{shown.length} {shown.length === 1 ? 'article' : 'articles'}</span>
+      </div>
       {shown.length === 0 ? (
         <p style={{ textAlign: 'center', color: 'var(--muted)' }}>
           No posts yet.
@@ -30,8 +42,8 @@ export default function BlogGrid({ posts }) {
               </div>
               <div className="post-body">
                 <div className="post-meta">
-                  <span>{new Date(p.date).toLocaleDateString('en-US', { month: 'short', day: 'numeric', year: 'numeric' })}</span>
-                  <span>{p.readTime} min read</span>
+                  <span>{new Date(p.date).toLocaleDateString('en-US', { month: 'short', day: 'numeric', year: 'numeric', timeZone: 'UTC' })}</span>
+                  <span>{p.category} · {p.readTime} min read</span>
                 </div>
                 <h3>{p.title}</h3>
                 <p>{p.description}</p>

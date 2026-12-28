@@ -13,7 +13,7 @@ A customer adds the item from your campaign email, pastes the code, and gets an 
 
 ## Give the coupon a cart it should reject
 
-In [WooCommerce coupon settings](https://woocommerce.com/document/coupon-management/), write down your intended rules in plain English. For example, take £10 off orders over £60, exclude clearance, and allow one use per customer. Then build five carts: a qualifying basket, one below the threshold, one with a sale item, one with a second coupon, and a qualifying basket using an account that already redeemed the offer.
+In [WooCommerce coupon settings](https://woocommerce.com/document/coupon-management/), write down your intended rules in plain English. For example, apply a fixed discount above a minimum spend, exclude clearance, and allow one use per customer. Then build five carts: a qualifying basket, one below the threshold, one with a sale item, one with a second coupon, and a qualifying basket using an account that already redeemed the offer.
 
 Keep the expected result beside each test. Check the actual total as well as the coupon message. If a basket contains qualifying and excluded items together, check exactly which lines received the discount. Add an address and change the shipping method to see whether the saving still makes sense.
 

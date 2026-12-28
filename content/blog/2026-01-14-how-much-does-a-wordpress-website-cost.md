@@ -1,102 +1,56 @@
 ---
-title: How Much Does a WordPress Website Cost in 2026?
-seoTitle: How Much Does a WordPress Website Cost in 2026?
-description: >-
-  Real numbers, what drives them up, and the three quotes you should walk away
-  from. Written by someone who sends these quotes, so read it sceptically.
+title: "How Much Does a WordPress Website Cost? A Guide to Comparing Quotes"
+seoTitle: "WordPress Website Cost: How to Compare Quotes | Flowzync"
+description: "Compare WordPress proposals by layout, content, booking features, renewals and support. Use a worked example to spot missing work before you choose a supplier."
 date: '2026-10-29'
-updated: '2026-10-29'
+updated: '2026-12-28'
 category: Web Design
 cover: /images/blog/wordpress-website-cost.svg
-photo: ''
-tags: []
 faqs:
-  - q: How much does a WordPress website cost for a small business?
-    a: >-
-      Most small business WordPress sites land between £1,500 and £6,000 for a
-      custom design, five to fifteen pages and a proper handover. Below about
-      £800 you are buying a theme with your logo on it. Budget a further £500 to
-      £1,500 a year for hosting, domain, plugin licences and maintenance.
-  - q: Why are WordPress quotes so different from each other?
-    a: >-
-      Because they are rarely quoting the same work. One may include custom
-      design, content, functionality and aftercare; another may be a theme
-      configured with content you supply. When two quotes differ by a factor of
-      four, one of them has silently dropped several items from the scope.
-  - q: What are the ongoing costs of a WordPress site?
-    a: >-
-      Hosting at roughly £8 to £40 a month for a small business site, a domain
-      at £10 to £20 a year, premium plugin licences commonly £150 to £500 a
-      year, and maintenance at £40 to £250 a month if you outsource it. A quote
-      that mentions none of this is not cheaper, only quieter.
-draft: false
+  - q: "What determines the cost of a WordPress site?"
+    a: "The biggest differences between quotes often come from custom layouts, content preparation, integrations, data migration and the support included after launch."
+  - q: "Can I compare quotes by page count?"
+    a: "Only when the layouts, writing, editing controls and functionality are equivalent. Ask which pages share a layout and which require a separate design."
+  - q: "Which costs can recur after launch?"
+    a: "Check hosting, domain renewal, premium plugins, email delivery and ongoing maintenance. Ask who owns each account and when it renews."
 ---
 
-A WordPress website costs anywhere between roughly £500 and £30,000, and that range is so wide it is almost useless. So here is the more honest version: **most small business WordPress sites land between £1,500 and £6,000**, most mid-sized business sites land between £6,000 and £15,000, and anything below about £800 is either a template with your logo on it or someone underestimating badly.
+A reliable WordPress estimate starts with a description of what visitors and staff need to do. Two suppliers can quote the same number of pages and include very different amounts of work. Before choosing one, put both proposals through the same example.
 
-I should say plainly that we sell WordPress builds, so I have an obvious interest here. Read this the way you would read any supplier explaining pricing — the useful parts are the ones where I tell you what *not* to pay for.
+## Ask both suppliers to walk through a booking
 
-## What you are actually paying for
+Imagine a mobile dog groomer who works in three areas. A customer chooses a service, enters a postcode and asks for an appointment. The owner needs to know the dog’s size and whether the address is on the route for that day.
 
-Almost nobody is paying for "a website". You are paying for some combination of six things, and the quote goes up or down depending on how many of them are in scope.
+One proposal might include a form that emails those details. The groomer checks the route and replies manually. Another might check the postcode against a list, offer available slots and let a customer reschedule. Both could be described as a booking page. Only the second requires live availability and a decision about how cancellations release slots.
 
-- **Design.** Whether the layout is drawn for you or adapted from a theme someone else designed.
-- **Build.** Turning that design into working pages that behave on every screen size.
-- **Content.** Copywriting, photography, and getting your existing material into the site.
-- **Functionality.** Booking, payments, memberships, calculators, integrations with your other systems.
-- **Number of pages.** Roughly linear, though templated page types scale much better than one-off ones.
-- **Aftercare.** Updates, backups, security, and someone who answers when something breaks.
+Write down the simpler version first. If manual confirmation is how the business works, there may be no reason to automate it. If customers need an immediate answer, ask the supplier to demonstrate what happens when two people choose the same slot.
 
-When two quotes differ by a factor of four, it is almost always because one of them silently dropped three items from that list.
+## Compare the work line by line
 
-## The rough bands, with what actually sits inside them
+Copy these rows into your brief and mark each **included**, **supplied by us**, **optional** or **unanswered**.
 
-**£500–£1,500.** A theme, configured. You get something live and it will look reasonably modern for about two years. The design is not yours, the page structure is whatever the theme author decided, and customisation gets expensive fast because you are fighting the theme. Fine for a brand new business proving an idea. A poor investment for an established one.
+| Work | Question to ask |
+| --- | --- |
+| Layouts | How many distinct templates will be designed, and can we reuse them? |
+| Content | Who writes the service pages, prepares images and transfers existing posts? |
+| Editing | Can a staff member update a service area without touching the layout? |
+| Enquiries | Where is a request saved if an email fails? |
+| Existing search traffic | Who checks current URLs, internal links and search metadata before launch? |
+| Handover | Who owns the domain, hosting, admin accounts and licences? |
+| Aftercare | Which fixes are covered, how do we request help and when does support end? |
 
-**£1,500–£6,000.** Custom design on WordPress, usually with Elementor or a block-based build, five to fifteen pages, basic SEO structure, contact forms, and a handover so your team can edit content. This is where most small businesses genuinely belong, and it is the band with the widest quality variation — the price tells you very little, so ask what is in it.
+Ask for a demonstration of one editing task. For the groomer, that could mean removing an area from the booking form for a week and restoring it later. A supplier who shows how to do it has answered a question that a generic promise of easy editing leaves open.
 
-**£6,000–£15,000.** Custom design and build, more pages, real functionality — booking, e-commerce, member areas, integration with a CRM — plus content work and a proper launch process. At this level you should expect a discovery stage before anyone designs anything.
+## Separate launch work from ongoing commitments
 
-**£15,000+.** Multi-language, complex e-commerce, custom plugin development, integration with internal systems, or a site large enough that the editing experience has to be designed as carefully as the public one.
+Request separate lines for the build, migration, recurring subscriptions and optional care. To compare the first year, add one-off items to the subscriptions actually due in that period. For the next year, remove the build and use the renewal terms. Check whether the proposal already includes hosting so it is counted only once.
 
-## The costs that arrive after launch
+A plugin licence may belong to the agency. Ask what happens to updates if you move to another provider. For a shop, repeat this check for extensions that handle shipping, subscriptions and payment. The [WooCommerce overview of operating costs](https://woocommerce.com/pricing/) is useful for identifying those categories.
 
-This is the part that surprises people, and it is where cheap builds get expensive.
+## Define a launch test before you agree
 
-Hosting runs roughly £8–£40 a month for a small business site; anything advertised at £2 is shared hosting that will make your site slow enough to lose you money. A domain is £10–£20 a year. Premium plugins — a booking system, a form builder, an SEO plugin, a page builder licence — commonly add £150–£500 a year, and they are usually annual, not one-off. Maintenance, if you outsource it, is £40–£250 a month depending on how much is happening on the site.
+Ask the supplier to show an enquiry from a phone, the message the customer receives and the record a staff member sees. Try a missing field and a failed submission in a test environment. Check [mobile performance](/blog/does-website-speed-affect-seo-rankings) with real images and confirm who will handle [maintenance and backups](/blog/website-maintenance-what-it-includes).
 
-Budget somewhere around £500–£1,500 a year in running costs for a typical small business site. A quote that does not mention any of this is not cheaper. It is just quieter.
+If one proposal omits a task that the other includes, ask for that task to be separated. You can then decide whether to do it yourself, defer it or include it now.
 
-## Three quotes to walk away from
-
-**The one with no scope.** A single number with no breakdown of pages, revisions or functionality is not a quote, it is an opening bid. The variations start in week three.
-
-**The one that is dramatically cheaper than everyone else.** Occasionally this is someone building their portfolio, which is a genuine bargain. More often it is a template, an offshore reseller, or someone who has not understood the brief and will discover that halfway through. Ask what happens if the work takes twice as long as they estimated — the answer tells you which it is.
-
-**The one where you cannot find out what it is built on.** You are entitled to ask which page builder, which theme framework, which plugins, and whether you own the design files. Anyone who gets evasive about that is protecting something you would rather know now.
-
-## Where the money is genuinely worth spending
-
-If your budget is tight, this is the order I would spend it in.
-
-1. **Getting the structure right.** Which pages exist, what each one is for, and what you want someone to do on it. This costs thinking time rather than money and it determines more about whether the site works than the design does.
-2. **Content.** Real copy about your actual business beats beautiful layout wrapped around filler, every time — for visitors and for search.
-3. **Speed and mobile.** Most of your traffic is on a phone, and [site speed affects both rankings and conversion](/blog/does-website-speed-affect-seo-rankings).
-4. **Design polish.** It matters. It just matters less than the three things above it, and it is the one everyone spends first.
-
-## So what should you actually budget?
-
-If you are a small business with a handful of services and no complicated functionality, budget £2,500–£5,000 for a custom WordPress build you will still be happy with in three years, plus around £600 a year to run it. If you need e-commerce, booking, or integration with the systems you already use, start at £6,000 and expect the discovery conversation to move it.
-
-And if someone quotes you £600 for all of it, the honest answer is that they are not lying — they are just going to give you something different from what you think you are buying.
-
----
-
-*If you want an itemised quote with the scope written down, [tell us what you need](/contact). We would rather explain why a number is what it is than send you a single figure and hope.*
-
-## Sources and scope
-
-The recommendations in this guide are Flowzync’s practical opinion. The linked documentation supports the relevant platform or technical requirements; it does not establish a promised commercial result. Budget and timeline ranges are illustrative planning estimates, not an independently sampled market average or a binding Flowzync quote. Confirm scope, currency, taxes and vendor renewal prices before purchasing.
-
-- [WordPress: security and maintenance guidance](https://developer.wordpress.org/advanced-administration/security/).
-- [WooCommerce: platform and operating costs](https://woocommerce.com/pricing/).
+Use our [free website project brief](/resources/website-project-brief) to describe the journey. To discuss [WordPress website design](/services/wordpress-website-design), send the brief and any existing URL through our [contact page](/contact) for a private proposal.

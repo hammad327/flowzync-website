@@ -1,5 +1,7 @@
 'use client';
-import { useCallback, useEffect, useRef, useState } from 'react';
+import { useSubmissionId, useChallenge, recordEnquiry } from "./EnquiryTools";
+import { validReplyEmail } from "@/lib/replyEmail";
+import { useEffect, useRef, useState } from 'react';
 import { usePathname } from 'next/navigation';
 import Link from 'next/link';
 import { LogoMark } from '@/components/Logo';
@@ -42,21 +44,18 @@ export default function ChatWidget() {
   const [sent, setSent] = useState(false);
   const [saving, setSaving] = useState(false);
   const [formErr, setFormErr] = useState('');
-  const [lead, setLead] = useState({ name: '', email: '', phone: '', service: '', budget: '', message: '' });
-  const [captcha, setCaptcha] = useState(null);
-  const [answer, setAnswer] = useState('');
+  const [lead, setLead] = useState({ name: '', email: '', phone: '', service: '', message: '' });
+  const { captcha, status, answer, setAnswer, loadCaptcha } = useChallenge(showForm);
+  const getId = useSubmissionId();
   const bodyRef = useRef(null);
   const fabRef = useRef(null);
   const chatInput = useRef(null);
   const formRef = useRef(null);
   const sending = useRef(false);
   const startedAt = useRef(Date.now());
-  const loadCaptcha = useCallback(() => {
-    fetch('/api/challenge', { cache: 'no-store' }).then(r => { if (!r.ok) throw new Error(); return r.json(); }).then(setCaptcha).catch(() => setCaptcha(null));
-  }, []);
   useEffect(() => {
-    if (showForm) { loadCaptcha(); setAnswer(''); startedAt.current = Date.now(); formRef.current?.querySelector('input')?.focus(); }
-  }, [showForm, loadCaptcha]);
+    if (showForm) { startedAt.current = Date.now(); formRef.current?.querySelector('input')?.focus(); }
+  }, [showForm]);
   useEffect(() => {
     if (!open) return;
     if (!showForm) chatInput.current?.focus();
@@ -80,7 +79,7 @@ export default function ChatWidget() {
   const resetChat = () => {
     if (busy || saving) return;
     setMsgs([INITIAL]); setShowForm(false); setSent(false); setFormErr(''); setInput('');
-    setLead({ name: '', email: '', phone: '', service: '', budget: '', message: '' });
+    setLead({ name: '', email: '', phone: '', service: '', message: '' });
     chatInput.current?.focus();
   };
   const send = async text => {
@@ -112,16 +111,17 @@ export default function ChatWidget() {
     setFormErr('');
     if (!lead.name.trim()) return setFormErr('Please add your name.');
     if (!lead.email.trim() && !lead.phone.trim()) return setFormErr('Add an email or phone number so the team can reply.');
+    if (lead.email.trim() && !validReplyEmail(lead.email)) return setFormErr('Enter a valid reply email or use your phone number instead.');
     if (!captcha?.token || !answer.trim()) return setFormErr('Please complete the quick check.');
     setSaving(true);
     try {
       const res = await fetch('/api/leads', { method: 'POST', headers: { 'Content-Type': 'application/json' },
-        body: JSON.stringify({ ...lead, source: 'chatbot', sourcePage: path || '/',
+        body: JSON.stringify({ ...lead, submissionId: getId({ ...lead, startedAt: startedAt.current }), source: 'chatbot', sourcePage: path || '/',
           transcript: msgs.map(m => `${m.role === 'user' ? 'Visitor' : 'Zync'}: ${[m.content, ...(m.points || [])].join('\n')}`).join('\n'),
           captchaToken: captcha?.token, captchaAnswer: answer, website: '', startedAt: startedAt.current }), signal: AbortSignal.timeout(25000) });
       const data = await res.json();
       if (!res.ok || !data.ok) { setFormErr(data.error || 'We couldn’t save that. Please try again.'); setAnswer(''); loadCaptcha(); return; }
-      setSent(true); setShowForm(false);
+      setSent(true); setShowForm(false); recordEnquiry('chat');
       setMsgs(m => [...m, { role: 'assistant', content: `Thanks, ${lead.name.trim().split(' ')[0]}. Your enquiry is with the team.`, points: ['A person will review your project and reply using the contact details you provided.'], actions: [{ label: 'Explore services', message: 'What services do you offer?' }] }]);
     } catch { setFormErr('We couldn’t confirm your enquiry. Please contact the team before trying again.'); setAnswer(''); loadCaptcha(); }
     finally { setSaving(false); }
@@ -143,13 +143,12 @@ export default function ChatWidget() {
           <p>Share a few details. The team will review your requirements and get back to you.</p>
           <fieldset disabled={saving}>
             <label>Your name <span aria-hidden="true">*</span><input value={lead.name} onChange={set('name')} autoComplete="name" required maxLength={120} /></label>
-            <label>Email<input value={lead.email} onChange={set('email')} type="email" autoComplete="email" maxLength={200} placeholder="you@company.com" /></label>
+            <label>Email<input value={lead.email} onChange={set('email')} type="email" autoComplete="email" maxLength={160} placeholder="you@company.com" /></label>
             <label>Phone <span className="zync-optional">optional if email provided</span><input value={lead.phone} onChange={set('phone')} type="tel" autoComplete="tel" maxLength={50} placeholder="+country code" /></label>
             <p className="zync-field-note">Provide an email or phone number for a reply.</p>
             <label>Service<select value={lead.service} onChange={set('service')}><option value="">Choose a service</option>{services.map(s => <option key={s.slug}>{s.title}</option>)}<option>Something else</option></select></label>
-            <label>Budget <span className="zync-optional">optional · USD</span><select value={lead.budget} onChange={set('budget')}><option value="">Select a range</option><option>Under $1,000</option><option>$1,000 – $3,000</option><option>$3,000 – $8,000</option><option>$8,000+</option><option>Not sure yet</option></select></label>
             <label>Project brief<textarea value={lead.message} onChange={set('message')} rows={3} maxLength={4000} placeholder="What would you like to build or improve?" /></label>
-            <div className="ai-captcha"><label htmlFor="zync-check">{captcha ? `Quick check: ${captcha.question}` : 'Loading quick check…'}</label><input id="zync-check" value={answer} onChange={e => setAnswer(e.target.value)} inputMode="numeric" autoComplete="off" maxLength={8} />{!captcha && <button type="button" onClick={loadCaptcha}>Retry</button>}</div>
+            <div className="ai-captcha"><label htmlFor="zync-check">{captcha ? `Quick check: ${captcha.question}` : status === 'error' ? 'Check unavailable.' : status === 'expired' ? 'Check expired.' : 'Loading quick check…'}</label><input id="zync-check" disabled={!captcha} value={answer} onChange={e => setAnswer(e.target.value)} inputMode="numeric" autoComplete="off" maxLength={8} />{!captcha && status !== "loading" && <><button type="button" onClick={loadCaptcha}>Retry</button><a href={"mailto:" + site.email}>Email us</a></>}</div>
             {formErr && <p className="ai-lead-err" role="alert">{formErr}</p>}
             <p className="zync-field-note">Your details and this conversation go to the team. <Link href="/privacy" prefetch={false}>Privacy</Link></p>
             <button className="zync-submit" type="submit" disabled={!captcha || saving}>{saving ? 'Sending enquiry…' : 'Send enquiry'}<span aria-hidden="true"> ↗</span></button>

@@ -1,7 +1,7 @@
 ---
 title: "What Does Website Maintenance Actually Include?"
-description: "What you're paying for month to month, what a good plan covers, and the three things that go wrong on unmaintained sites — with the real repair costs."
-updated: "2026-10-27"
+description: "What you're paying for month to month, what a good plan covers, and the three things that go wrong on unmaintained sites — with practical checks for each."
+updated: '2026-12-28'
 date: "2026-08-18"
 author: "Ayaan Raza"
 category: "Support"
@@ -10,12 +10,12 @@ faqs:
   - q: "What does website maintenance include?"
     a: "Core, theme and plugin updates applied safely on a staging copy, off-site backups that are actually tested, security and uptime monitoring, performance checks, broken link and form testing, a small content allowance, and someone who answers when something breaks."
   - q: "How much should website maintenance cost?"
-    a: "£40 to £150 a month for a small business site, and £150 to £500 for e-commerce or anything with real functionality. Check whether hosting is included and what the response time actually is — 'next business day' and 'within four hours' are very different products."
+    a: "The scope depends on how often the site changes and whether it handles orders. Check whether hosting is included and what the response time actually is — 'next business day' and 'within four hours' are very different products."
   - q: "What happens if I do not maintain my website?"
-    a: "The three expensive failures are getting hacked through an out-of-date plugin, breaking on a PHP upgrade, and silent form failure where enquiries stop arriving and nobody notices for weeks. Cleaning up a hacked site costs £300 to £1,500 plus lost rankings; the prevention was one plugin update."
+    a: "The three expensive failures are getting hacked through an out-of-date plugin, breaking on a PHP upgrade, and silent form failure where enquiries stop arriving and nobody notices for weeks. Agree who is responsible for recovery and test a restore before it is needed."
 ---
 
-Website maintenance covers **updates, backups, security, uptime monitoring, performance checks and a defined amount of content editing.** For a small business site that is typically £40–£150 a month; for e-commerce or anything with real functionality, £150–£500.
+Website maintenance covers **updates, backups, security, uptime monitoring, performance checks and a defined amount of content editing.** Ask for a written list of exclusions and escalation steps.
 
 The question behind the question is usually "is this worth it, or is it a subscription for doing nothing?" Fair question. Here is what actually happens, and what happens when it does not.
 
@@ -45,7 +45,7 @@ Read the response time carefully too. "Next business day" and "within four hours
 
 ## What actually goes wrong without it
 
-**Getting hacked.** Overwhelmingly through an out-of-date plugin. The usual outcome is not dramatic — no defacement, just spam pages quietly injected into your site, which Google finds and flags. By the time you notice, you have lost rankings, and cleaning it costs £300–£1,500 plus weeks of recovery. Keeping software current is one part of prevention, alongside access control, backups, monitoring and an appropriate hosting setup.
+**A compromised site.** Unexpected pages can appear even when the homepage looks normal. Agree who monitors alerts, who can restore the site and how the recovery will be checked.
 
 **Breaking on a PHP upgrade.** Hosts upgrade PHP periodically. Sites running abandoned plugins break, sometimes entirely. Fixing it under pressure, on a site nobody has touched in two years, is a bad afternoon.
 
@@ -59,7 +59,7 @@ Depends honestly on two things: what the site is worth to you, and whether you w
 
 **If your site generates enquiries or sales**, maintenance is cheap insurance. One prevented hack or one caught broken form pays for a year.
 
-**If your site is a brochure that nobody visits**, a £150/month plan is hard to justify. Something minimal — updates and backups — is enough.
+**If your site is a brochure that nobody visits**, an extensive support plan is hard to justify. Something minimal — updates and backups — is enough.
 
 **If you are technical and disciplined**, you can absolutely do this yourself. Updates on staging, off-site backups, a security plugin, an uptime monitor. Perhaps an hour a month. The word doing the work in that sentence is *disciplined*: almost everyone starts and stops, and the stopping is invisible until it is expensive.
 

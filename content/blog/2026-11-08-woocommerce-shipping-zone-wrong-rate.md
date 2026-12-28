@@ -9,7 +9,7 @@ cover: "/images/blog/woocommerce-shipping-zone-wrong-rate.jpg"
 tags: ["WooCommerce shipping zones wrong rate", "WooCommerce"]
 ---
 
-Your city has a £4 delivery rate. A customer one street over sees £9. Take their postcode and one affected item before changing any rates. A test using your own saved address may never reproduce the problem.
+Your city has a local delivery rate. A customer one street over sees the higher national rate. Take their postcode and one affected item before changing any rates. A test using your own saved address may never reproduce the problem.
 
 ## Find the first matching zone
 

@@ -1,7 +1,7 @@
 import Link from 'next/link';
 import { pageFaqs, faqSchema } from '@/lib/pageFaqs';
 import CTABand from '@/components/CTABand';
-import { services } from '@/lib/services';
+import { getService } from '@/lib/services';
 import { Icon, colorHex } from '@/components/Icons';
 import { site } from '@/lib/site';
 import { clampTitle, clampDescription, openGraph, twitterCard } from '@/lib/meta';
@@ -20,11 +20,17 @@ export const metadata = {
   }),
 };
 
+const groups = [
+  ['Build or redesign a website', 'Choose custom design for a tailored layout, WordPress for everyday editing, Elementor for visual page building or WooCommerce for an online shop.', ['custom-website-design', 'wordpress-website-design', 'elementor-design', 'woocommerce-development']],
+  ['Turn enquiries into bookings', 'Start with a landing page for one campaign, a funnel for a sequence of steps or CRM setup to track the enquiries you already receive.', ['landing-pages', 'ghl-funnels', 'ghl-crm-setup', 'automations', 'ghl-funnels-for-care-agencies']],
+  ['Improve an existing site or brand', 'Choose an SEO review for search visibility, a UX review for difficult customer tasks, graphic design for visual assets or a care plan for upkeep.', ['seo-optimization', 'ui-ux-design', 'graphic-design', 'maintenance-support']],
+];
+
 const listSchema = {
   '@context': 'https://schema.org',
   '@type': 'ItemList',
   name: 'Flowzync Services',
-  itemListElement: services.map((s, i) => ({
+  itemListElement: groups.flatMap(([, , slugs]) => slugs).map(getService).filter(Boolean).map((s, i) => ({
     '@type': 'ListItem',
     position: i + 1,
     name: s.title,
@@ -41,42 +47,36 @@ export default function ServicesPage() {
         <div className="orb orb1" data-plx="0.1" /><div className="orb orb2" data-plx="-0.07" /><div className="hero-grid-bg" />
         <div className="wrap" style={{ position: 'relative', zIndex: 1, textAlign: 'center' }}>
           <div className="eyebrow"><span className="pulse" />Services</div>
-          <h1 style={{ margin: '0 auto 18px' }}>Pick your project.<br /><span className="grad-txt">We'll handle the rest.</span></h1>
+          <h1 style={{ margin: '0 auto 18px' }}>Website design, funnels and <span className="grad-txt">automation services</span></h1>
           <p className="lede" style={{ margin: '0 auto' }}>
-            Every service is a full engagement — strategy, design, build and support.
-            Mix and match, or bring us the whole stack.
+            Start with the task your customers need to complete. We can help with one step or connect the whole journey.
           </p>
         </div>
       </div>
 
       <section className="sec-tint">
         <div className="wrap">
-          {/* The service grid had no section heading at all, so the page
-              went straight from its h1 to thirteen h3 cards. That is a
-              gap in the outline and it wastes the strongest on-page
-              keyword slot after the h1. */}
-          <div className="sec-head rv">
-            <div className="eyebrow"><span className="pulse" />What we do</div>
-            <h2>Web design, development and <span className="grad-txt">automation services</span></h2>
-            <p>
-              Thirteen services, each a full engagement rather than a task: strategy,
-              design, build, launch and support. Most clients start with one and add
-              others once the first is earning its keep.
-            </p>
-          </div>
-          <div className="svc-grid">
-            {services.map((s, i) => (
-              <Link href={`/services/${s.slug}`} className={`svc-card rv ${i % 3 === 1 ? 'rv-d1' : i % 3 === 2 ? 'rv-d2' : ''}`} data-tilt key={s.slug}>
-                <div className={`svc-ic ic-${s.color}`}><Icon name={s.icon} color={colorHex[s.color]} /></div>
-                <h3>{s.title}</h3>
-                <p>{s.short}</p>
-                <span className="svc-link">
-                  View details
-                  <svg width="16" height="16" viewBox="0 0 24 24" fill="none"><path d="M5 12h14m-6-6 6 6-6 6" stroke="currentColor" strokeWidth="2.2" strokeLinecap="round" strokeLinejoin="round"/></svg>
-                </span>
-              </Link>
-            ))}
-          </div>
+          {groups.map(([label, description, slugs]) => (
+            <div key={label} style={{ marginBottom: 54 }}>
+              <div className="sec-head">
+                <h2>{label}</h2>
+                <p>{description}</p>
+              </div>
+              <div className="svc-grid">
+                {slugs.map(getService).filter(Boolean).map((s, i) => (
+                  <Link href={`/services/${s.slug}`} className={`svc-card rv ${i % 3 === 1 ? 'rv-d1' : i % 3 === 2 ? 'rv-d2' : ''}`} data-tilt key={s.slug}>
+                    <div className={`svc-ic ic-${s.color}`}><Icon name={s.icon} color={colorHex[s.color]} /></div>
+                    <h3>{s.title}</h3>
+                    <p>{s.short}</p>
+                    <span className="svc-link">
+                      View details
+                      <svg width="16" height="16" viewBox="0 0 24 24" fill="none"><path d="M5 12h14m-6-6 6 6-6 6" stroke="currentColor" strokeWidth="2.2" strokeLinecap="round" strokeLinejoin="round"/></svg>
+                    </span>
+                  </Link>
+                ))}
+              </div>
+            </div>
+          ))}
         </div>
       </section>
 

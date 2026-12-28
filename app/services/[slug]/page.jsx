@@ -14,6 +14,23 @@ import { projects } from '@/lib/projects';
 import { getAllPosts } from '@/lib/posts';
 import { postsForService, morePostsForService } from '@/lib/related';
 
+// Offer the next step a buyer might need, independent of catalog order.
+const nextSteps = {
+  'custom-website-design': ['wordpress-website-design', 'ui-ux-design', 'seo-optimization'],
+  'landing-pages': ['ghl-funnels', 'ghl-crm-setup', 'graphic-design'],
+  'ghl-funnels': ['ghl-crm-setup', 'automations', 'landing-pages'],
+  'ghl-funnels-for-care-agencies': ['ghl-crm-setup', 'automations', 'custom-website-design'],
+  automations: ['ghl-crm-setup', 'ghl-funnels', 'ghl-funnels-for-care-agencies'],
+  'ghl-crm-setup': ['automations', 'ghl-funnels', 'ghl-funnels-for-care-agencies'],
+  'wordpress-website-design': ['elementor-design', 'woocommerce-development', 'maintenance-support'],
+  'elementor-design': ['wordpress-website-design', 'landing-pages', 'maintenance-support'],
+  'woocommerce-development': ['wordpress-website-design', 'automations', 'maintenance-support'],
+  'seo-optimization': ['custom-website-design', 'landing-pages', 'maintenance-support'],
+  'graphic-design': ['custom-website-design', 'ui-ux-design', 'landing-pages'],
+  'ui-ux-design': ['graphic-design', 'custom-website-design', 'elementor-design'],
+  'maintenance-support': ['wordpress-website-design', 'woocommerce-development', 'seo-optimization'],
+};
+
 // Pre-render every service at build time → instant loads + full SEO
 export function generateStaticParams() {
   return services.map((s) => ({ slug: s.slug }));
@@ -36,12 +53,8 @@ export default function ServicePage({ params }) {
   const s = getService(params.slug);
   if (!s) notFound();
   const d = getServiceDetails(params.slug) || {};
-  // Every service page answers the cost question. Added here rather than to
-  // each service's own FAQ list so the figure stays in one place (lib/site.js).
-  const faqs = [
-    ...s.faqs,
-    [`How much does ${s.title} cost?`, `${site.pricing.label}. ${site.pricing.note} There is no hourly billing, and the price only changes if you ask for something outside the agreed scope, which we quote separately before doing it.`],
-  ];
+  const faqs = s.faqs;
+  const related = (nextSteps[s.slug] || []).map(getService).filter(Boolean);
 
   // Projects and articles that genuinely belong to this service.
   // Service pages hold most of this site's internal authority and
@@ -71,11 +84,6 @@ export default function ServicePage({ params }) {
       provider: { '@type': 'Organization', '@id': `${site.url}/#organization`, name: site.name, url: site.url },
       areaServed: 'Worldwide',
       url: `${site.url}/services/${s.slug}`,
-      // Matches the visible "Projects start from" line under the headline.
-      offers: {
-        '@type': 'Offer',
-        priceSpecification: { '@type': 'PriceSpecification', minPrice: site.pricing.from, priceCurrency: site.pricing.currency },
-      },
       hasOfferCatalog: {
         '@type': 'OfferCatalog',
         name: `${s.title} — what's included`,
@@ -109,16 +117,24 @@ export default function ServicePage({ params }) {
           </nav>
           <div className="sd-hero">
             <div className="rv rv-l in">
-              <div className="eyebrow"><span className="pulse" />{s.title}</div>
+              <div className="eyebrow"><span className="pulse" />Flowzync services</div>
               <h1>{s.title.split(' ').slice(0, -1).join(' ')} <span className="grad-txt">{s.title.split(' ').slice(-1)}</span></h1>
               <p className="lede" style={{ marginBottom: 22 }}>{s.hero}</p>
-              <p className="sd-price"><strong>{site.pricing.label}</strong><span>Quoted against an agreed scope · no hourly billing</span></p>
+              {work[0] && <p style={{ marginBottom: 22 }}>
+                <strong>Project example · </strong>{work[0].desc}
+              </p>}
+              {s.slug === 'ghl-funnels-for-care-agencies' && <p style={{ marginBottom: 22 }}>
+                Planning the family enquiry journey? See our{' '}
+                <Link style={{ textDecoration: 'underline' }} href="/industries/care-homes-and-home-care">websites for care providers</Link>.
+              </p>}
               <div style={{ display: 'flex', gap: 14, flexWrap: 'wrap' }}>
                 <Link href="/contact" className="btn btn-p">
                   <span>Get a free quote</span>
                   <svg width="18" height="18" viewBox="0 0 24 24" fill="none"><path d="M5 12h14m-6-6 6 6-6 6" stroke="currentColor" strokeWidth="2.2" strokeLinecap="round" strokeLinejoin="round"/></svg>
                 </Link>
-                <Link href="/portfolio" className="btn btn-o"><span>See related work</span></Link>
+                <Link href={work[0] ? '/portfolio/' + work[0].slug : '/portfolio'} className="btn btn-o">
+                  <span>{work[0] ? 'View ' + work[0].title.split('—')[0].trim() : 'Browse the portfolio'}</span>
+                </Link>
               </div>
             </div>
             <div className="sd-media rv rv-s in" data-tilt>
@@ -266,16 +282,6 @@ export default function ServicePage({ params }) {
         </div>
       </section>
 
-      {/* CTA */}
-      <section style={{ paddingTop: 0 }}>
-        <div className="wrap">
-          <CTABand
-            title={`Ready to start your ${s.title} project?`}
-            text="Request a free quote — we'll scope your project in writing and come back with a clear, itemised proposal against it."
-          />
-        </div>
-      </section>
-
       {work.length > 0 && (
         <section style={{ paddingTop: 0 }}>
           <div className="wrap">
@@ -296,6 +302,16 @@ export default function ServicePage({ params }) {
           </div>
         </section>
       )}
+
+      {/* CTA */}
+      <section style={{ paddingTop: 0 }}>
+        <div className="wrap">
+          <CTABand
+            title={`Ready to start your ${s.title} project?`}
+            text="Request a free quote — we'll scope your project in writing and come back with a clear, itemised proposal against it."
+          />
+        </div>
+      </section>
 
       {reading.length > 0 && (
         <section style={{ paddingTop: 0 }}>
@@ -330,7 +346,7 @@ export default function ServicePage({ params }) {
         <div className="wrap">
           <div className="sec-head rv"><h2 style={{ fontSize: 26 }}>Explore related services</h2></div>
           <div className="svc-grid">
-            {services.filter((x) => x.slug !== s.slug).slice(0, 3).map((x) => (
+            {related.map((x) => (
               <Link href={`/services/${x.slug}`} className="svc-card rv" data-tilt key={x.slug}>
                 <div className={`svc-ic ic-${x.color}`}><Icon name={x.icon} color={colorHex[x.color]} /></div>
                 <h3>{x.title}</h3>

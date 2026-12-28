@@ -1,13 +1,13 @@
 ---
-title: "Cheap Website Design: What You Actually Get for £500"
+title: "Cheap Website Design: What a Basic Website Includes"
 description: "Not a scam, but not what most people think they're buying. A plain breakdown of what a budget website includes, excludes, and costs you later."
-updated: "2026-10-27"
+updated: '2026-12-28'
 date: "2026-06-30"
 author: "Hammad Tahir"
 category: "Web Design"
 cover: "/images/blog/cheap-website-design.svg"
 faqs:
-  - q: "What do you get for a £500 website?"
+  - q: "What do you get for a basic website package?"
     a: "A pre-made theme configured with your logo, colours and content, on a page structure someone else designed. Usually five to eight pages, a contact form and basic mobile responsiveness. It will be live and it will work — it is simply not a custom design."
   - q: "Is a cheap website worth it?"
     a: "For a brand new business proving an idea, genuinely yes: get trading, then invest once you have customers. For an established business that depends on being found, it is usually a false economy, because most budget sites get replaced within two to three years."
@@ -15,7 +15,7 @@ faqs:
     a: "Is this a theme or a custom design, and which theme? Who owns the files afterwards? What am I paying annually for plugin licences? What happens when I want to add a page? Who handles updates and backups? And can I see two sites you built more than two years ago — that last one is the most revealing."
 ---
 
-For around £500 you get **a pre-made theme, configured with your logo, colours and content, on a page structure someone else designed.** It will be live, it will look reasonably modern, and it will work.
+A basic package often includes **a pre-made theme, configured with your logo, colours and content, on a page structure someone else designed.** It will be live, it will look reasonably modern, and it will work.
 
 That is not a scam. For some businesses it is exactly the right purchase. The problem is that most people buying at that price think they are buying something else, and they find out around month fourteen.
 
@@ -23,7 +23,7 @@ I sell more expensive websites, so weigh what follows accordingly. I have also i
 
 ## What is genuinely included
 
-A theme purchased for £40–£60, or a free one. Your logo and brand colours applied. Your text and images placed into the existing layout. A contact form. Basic mobile responsiveness, because the theme already had it. Setup on hosting.
+A licensed or free theme. Your logo and brand colours applied. Your text and images placed into the existing layout. A contact form. Basic mobile responsiveness, because the theme already had it. Setup on hosting.
 
 Usually five to eight pages, one round of minor changes, and two to four weeks.
 
@@ -47,11 +47,11 @@ For a brand new business testing whether an idea works, that is a reasonable tra
 
 ## The costs that arrive later
 
-This is where the £500 site stops being a £500 site.
+Ask for a list of renewals and changes that fall outside the original scope.
 
 **Changes are expensive.** Anything beyond editing text means fighting the theme. A structural change that takes two hours on a purpose-built site can take a day inside someone else's template, and you will be quoted accordingly.
 
-**Plugin licences.** Budget builds lean on plugins — a slider, a form builder, a page builder, an SEO plugin. Most renew annually at £30–£80. Nobody mentions this in month one.
+**Plugin licences.** Budget builds lean on plugins — a slider, a form builder, a page builder, an SEO plugin. Ask who controls each licence and how it renews.
 
 **The theme gets abandoned.** This is the real one. Themes are often built by small teams, and when a team moves on, updates stop. WordPress and PHP keep moving. Eighteen months to three years later something breaks and there is no fix, only a rebuild.
 
@@ -65,7 +65,7 @@ This is where the £500 site stops being a £500 site.
 
 **A short-term or single-purpose site.** An event, a campaign, a temporary offer.
 
-**When £500 is genuinely all there is.** A cheap site beats no site comfortably. Just go in knowing the shape of the trade.
+**When the launch budget is limited.** A cheap site beats no site comfortably. Just go in knowing the shape of the trade.
 
 ## When it is a false economy
 
@@ -86,9 +86,9 @@ That last one is the most revealing question on the list. Anyone can show you a 
 
 ## What I would actually advise
 
-If you have £500 and no customers yet: buy the cheap site, get trading, and plan to replace it inside two years. That is a real strategy, not a compromise.
+If you are still testing demand, start with a short site that explains the offer and captures enquiries. Make sure you own the domain and can export the content.
 
-If you have £500 and an established business that depends on being found: save for another few months instead. The £2,500 version is not five times better on the day it launches, but it will still be working in year four, and the cheap one will not.
+For an established business, audit the pages that already bring in enquiries before replacing anything. Compare the scope of a focused repair with a rebuild.
 
 ---
 

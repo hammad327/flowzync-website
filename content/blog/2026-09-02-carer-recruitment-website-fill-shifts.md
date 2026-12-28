@@ -1,7 +1,7 @@
 ---
 title: "Why Your Carer Job Adverts Aren't Filling Shifts"
 description: "Care recruitment is lost to slow replies and vague adverts far more often than to pay. Both are fixable in a week, and neither needs a bigger budget."
-updated: "2026-10-27"
+updated: '2026-12-28'
 date: "2026-09-02"
 author: "Ayaan Raza"
 category: "Care"
@@ -21,7 +21,7 @@ Most care providers describe recruitment as their hardest problem, and most assu
 
 A carer scrolling a jobs board at eleven at night is applying to four or five providers in one sitting. They filter on pay and shift pattern, in that order.
 
-An advert that says "competitive rates" is not read as discreet. It is read as low, or as a conversation the candidate will have to have before they know whether the job is worth their time — so they skip it and apply to the one that stated £13.50 an hour plus mileage.
+An advert that says "competitive rates" is not read as discreet. It is read as low, or as a conversation the candidate will have to have before they know whether the job is worth their time — so they skip it and apply to the one that explained the pay band and mileage policy.
 
 Publishing the rate also saves you interviewing people who were never going to accept it, which is time you do not have.
 

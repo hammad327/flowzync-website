@@ -1,0 +1,6 @@
+form:is(.h-form,.ct-form) :is(input,textarea,select):not(:focus):not([aria-invalid=true]){border-color:#72877d}
+form:is(.h-form,.ct-form) [aria-invalid=true]{border-color:#a42222}
+form:is(.h-form,.ct-form) :is(input,select,textarea,button){scroll-margin-block:120px}
+.challenge-recovery{display:flex;align-items:center;gap:10px;flex-wrap:wrap;font-size:14px}
+.challenge-recovery button{border:1px solid #087268;border-radius:6px;padding:10px 16px;background:#fff;color:#075c55;font-weight:700}
+.challenge-recovery a,.ct-info-card a{text-decoration:underline;text-underline-offset:3px;color:#075c55}

@@ -17,7 +17,7 @@ export default function BriefBuilder() {
     const url = URL.createObjectURL(new Blob([text()], { type: 'text/plain;charset=utf-8' }));
     const a = document.createElement('a'); a.href = url; a.download = 'website-project-brief.txt'; a.click();
     window.setTimeout(() => URL.revokeObjectURL(url), 1000);
-    setNotice('Your brief has been downloaded. Review it before sharing.');
+    setNotice('Download requested. If the file does not appear, use Copy brief.');
   };
   const copy = async () => {
     try { await navigator.clipboard.writeText(text()); setNotice('Brief copied. You can paste it into a document or project enquiry.'); }
@@ -25,8 +25,9 @@ export default function BriefBuilder() {
   };
   return <div className="brief-tool" aria-labelledby="brief-tool-heading">
     <div className="brief-tool-top"><div><span className="brief-kicker">YOUR WORKSPACE</span><h2 id="brief-tool-heading">Turn the idea into a clear brief.</h2></div><span className="brief-progress">{completed} / 6 sections started</span></div>
-    <p className="brief-muted">Your answers stay on this page until you copy or download them. No signup or email required. Download before leaving; refreshing clears the form.</p>
-    <div className="brief-fields">{sections.map(([key, label, hint], i) => <label key={key}><span><small>{String(i + 1).padStart(2, '0')}</small>{label}</span><textarea rows={4} maxLength={2500} value={values[key] || ''} onChange={e => setValues(v => ({ ...v, [key]: e.target.value }))} placeholder={hint} /><em>{hint}</em></label>)}</div>
+    <p className="brief-muted">Your answers stay on this page until you copy or download them. No signup or email required. Save a copy before leaving. Refreshing clears the form.</p>
+    <details><summary>Example project goal</summary><p>Our team schedules consultations by phone. We want visitors to choose an available slot on the website, receive a confirmation and have their booking assigned to an adviser in our CRM.</p></details>
+    <div className="brief-fields">{sections.map(([key, label, hint], i) => <label key={key}><span><small>{String(i + 1).padStart(2, '0')}</small>{label}</span><textarea rows={4} maxLength={2500} value={values[key] || ''} onChange={e => setValues(v => ({ ...v, [key]: e.target.value }))} placeholder={hint} /><em>{hint}{values[key]?.length >= 2250 && <strong> · {2500 - values[key].length} characters left</strong>}</em></label>)}</div>
     <div className="brief-actions"><button className="btn btn-p" type="button" onClick={download}>Download my brief <span aria-hidden="true">↗</span></button><button className="btn btn-o" type="button" onClick={copy}>Copy brief</button></div>
     {notice && <p className="brief-notice" role="status">{notice}</p>}
   </div>;
